@@ -87,10 +87,10 @@
 
 ## 四、版本信息
 
-| 项目 | 内容 |
-| --- | --- |
-| 仓库地址 | [填写] |
-| lab1-ai-draft 提交编号 | [填写] |
-| lab1-final 提交编号 | [填写] |
-| requirements.md | 完整需求列表（REQ-001~REQ-031） |
-| chat.txt | 访谈、AI 交互记录、人工审查记录 |
+| 项目                 | 内容                                       |
+| ------------------ | ---------------------------------------- |
+| 仓库地址               | https://github.com/Waxmell99/SE-Lab.git  |
+| lab1-ai-draft 提交编号 | b2b10cc32f4cf65eff01683d58d743bc543502aa |
+| lab1-final 提交编号    | be0e0bb5722c27201c5470c1c888808ff0669a27 |
+| requirements.md    | 完整需求列表（REQ-001~REQ-031）                  |
+| chat.txt           | 访谈、AI 交互记录、人工审查记录                        |
