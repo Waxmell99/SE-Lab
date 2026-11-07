@@ -1,0 +1,198 @@
+@startuml
+' ============================================================
+' 二手交易系统 - UML 类图（领域模型）
+' 实验二 AI 初稿（待人工修改）
+' 说明：本图表达实体、枚举与持久化结构；
+'       业务规则由服务层承担，见 UML类图_服务层.puml 与组件图。
+' ============================================================
+skinparam defaultFontName "Noto Sans CJK SC"
+skinparam dpi 150
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam nodesep 25
+skinparam ranksep 45
+hide circle
+hide empty methods
+
+package "实体层 domain" {
+
+  class "用户\nUser" as User {
+    - id: Long
+    - phone: String
+    - nickname: String
+    - passwordHash: String
+    - role: UserRole
+    - status: AccountStatus
+    - loginFailCount: int
+    - lockUntil: DateTime
+    - violationCount: int
+    - reportBanUntil: DateTime
+    - registeredAt: DateTime
+    + isSeller(): boolean
+    + isLocked(): boolean
+  }
+
+  class "商品\nGoods" as Goods {
+    - id: Long
+    - title: String
+    - description: String
+    - price: Decimal
+    - condition: String
+    - location: String
+    - images: List<String>
+    - status: GoodsStatus
+    - version: int
+    - createdAt: DateTime
+    - publishedAt: DateTime
+    + canModify(): boolean
+    + copyAsNew(): Goods
+  }
+
+  class "分类\nCategory" as Category {
+    - id: Long
+    - name: String
+    - parentId: Long
+    - level: int
+    - enabled: boolean
+    + canDelete(): boolean
+  }
+
+  class "预约记录\nReservation" as Reservation {
+    - id: Long
+    - status: ReservationStatus
+    - createdAt: DateTime
+    - meetingTime: DateTime
+    - meetingPlace: String
+    - buyerMessage: String
+    - rejectReason: String
+    - cancelledBy: Long
+    - cancelledAt: DateTime
+    - completedAt: DateTime
+    - dealPrice: Decimal
+    - requestId: String
+    - version: int
+    + isActive(): boolean
+  }
+
+  class "举报记录\nReport" as Report {
+    - id: Long
+    - targetType: String
+    - targetId: Long
+    - reason: String
+    - description: String
+    - status: ReportStatus
+    - createdAt: DateTime
+    - respondedAt: DateTime
+    - handledAt: DateTime
+    - handlerId: Long
+    - result: String
+  }
+
+  class "处罚记录\nPenalty" as Penalty {
+    - id: Long
+    - type: PenaltyType
+    - reason: String
+    - operatorId: Long
+    - createdAt: DateTime
+    - revokedAt: DateTime
+  }
+
+  class "申诉\nAppeal" as Appeal {
+    - id: Long
+    - reason: String
+    - status: String
+    - reviewerId: Long
+    - createdAt: DateTime
+    - reviewedAt: DateTime
+  }
+
+  class "操作日志\nOperationLog" as OperationLog {
+    - id: Long
+    - logType: String
+    - operatorId: Long
+    - operatorRole: String
+    - targetType: String
+    - targetId: Long
+    - action: String
+    - beforeState: String
+    - afterState: String
+    - reason: String
+    - internalNote: String
+    - sourceIp: String
+    - createdAt: DateTime
+    - revokeDeadline: DateTime
+    - revokedAt: DateTime
+  }
+
+  class "站内消息\nNotification" as Notification {
+    - id: Long
+    - type: String
+    - content: String
+    - isRead: boolean
+    - createdAt: DateTime
+    - expireAt: DateTime
+  }
+
+  enum "用户角色\nUserRole" as UserRole {
+    GUEST 游客
+    BUYER 买家
+    ADMIN 管理员
+  }
+
+  enum "账号状态\nAccountStatus" as AccountStatus {
+    ACTIVE 正常
+    BANNED 封禁
+    DEREGISTERED 已注销
+  }
+
+  enum "商品状态\nGoodsStatus" as GoodsStatus {
+    DRAFT 草稿
+    PENDING_REVIEW 待审核
+    PUBLISHED 已发布
+    RESERVED 已预约
+    COMPLETED 交易完成
+    TAKEN_DOWN 已下架
+    VIOLATION 违规
+  }
+
+  enum "预约状态\nReservationStatus" as ReservationStatus {
+    WAIT_SELLER 等卖家给货
+    WAIT_BUYER 等买家确认
+    COMPLETED 已完成
+    CANCELLED 已取消
+    REJECTED 卖家已拒绝
+    TERMINATED_VIOLATION 因商品违规终止
+    AUTO_CANCELLED 超时自动取消
+  }
+
+  enum "举报状态\nReportStatus" as ReportStatus {
+    PENDING 待处理
+    CLOSED 不受理
+    WARNED 已警告卖家
+    VIOLATED 已判违规
+  }
+
+  enum "处罚类型\nPenaltyType" as PenaltyType {
+    WARNING 警告
+    BAN 封号
+  }
+}
+
+' ---------- 实体之间的关系 ----------
+User "1" -- "0..*" Goods : 发布 >
+User "1" -- "0..*" Reservation : 作为买家 >
+User "1" -- "0..*" Reservation : 作为卖家（冗余） >
+User "1" -- "0..*" Report : 发起 >
+User "1" -- "0..*" Appeal : 提交 >
+User "1" -- "0..*" Penalty : 受到 >
+User "1" -- "0..*" OperationLog : 操作 >
+User "1" -- "0..*" Notification : 接收 >
+Goods "0..*" -- "1" Category : 归属 >
+Goods "1" -- "0..1" Reservation : 当前进行中 >
+Report "0..1" -- "0..1" Reservation : 争议转举报（可选） >
+Appeal "0..*" -- "1" Penalty : 针对 >
+
+@enduml

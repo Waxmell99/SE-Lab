@@ -1,0 +1,67 @@
+@startuml
+' ============================================================
+' 二手交易系统 - UML 状态图（商品生命周期）
+' 实验二 AI 初稿（待人工修改）
+' 对应需求：REQ-007、REQ-008、REQ-016、REQ-005、REQ-031
+' ============================================================
+skinparam defaultFontName "Noto Sans CJK SC"
+skinparam dpi 150
+skinparam stateFontSize 14
+skinparam arrowFontSize 12
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #F8F9FA
+  BorderColor #333333
+}
+hide empty description
+
+state "草稿\nDRAFT" as DRAFT
+state "待审核\nPENDING_REVIEW" as PENDING_REVIEW
+state "已发布\nPUBLISHED" as PUBLISHED
+state "已预约\nRESERVED" as RESERVED
+state "交易完成\nCOMPLETED" as COMPLETED
+state "已下架\nTAKEN_DOWN" as TAKEN_DOWN
+state "违规\nVIOLATION" as VIOLATION
+
+[*] --> DRAFT : 卖家创建商品
+
+DRAFT --> PENDING_REVIEW : 提交审核
+PENDING_REVIEW --> PUBLISHED : 审核通过
+PENDING_REVIEW --> DRAFT : 审核驳回\n（附审核意见）
+
+PUBLISHED --> RESERVED : 买家预约成功\n（条件更新：仅“已发布”可转）
+PUBLISHED --> TAKEN_DOWN : 卖家下架
+PUBLISHED --> TAKEN_DOWN : 封号（系统自动下架在售商品）
+PUBLISHED --> VIOLATION : 管理员判违规
+
+RESERVED --> PUBLISHED : 买家取消 / 卖家拒绝\n/ 72 小时未给货自动取消
+RESERVED --> COMPLETED : 买家确认收货\n或 72 小时自动完成
+RESERVED --> VIOLATION : 管理员判违规\n（在途预约终止）
+
+TAKEN_DOWN --> PENDING_REVIEW : 重新提交审核
+VIOLATION --> TAKEN_DOWN : 申诉通过（7 天内）\n或管理员撤回（恢复目标待确认）
+
+COMPLETED --> [*]
+
+note right of RESERVED
+  已预约内部两步（不算商品状态）：
+  等卖家给货 → 等买家确认。
+  期间禁止下架、改价、改描述（REQ-008）
+end note
+
+note bottom of COMPLETED
+  终点，不可改回；
+  再卖须复制为新商品并重新审核（REQ-007）
+end note
+
+note bottom of VIOLATION
+  判违规后在途预约终止、该笔不算成交（REQ-016）；
+  申诉通过恢复为“已下架”，不是“已发布”
+end note
+
+note top of TAKEN_DOWN
+  封号时：在售商品下架，已预约商品不强制下架，
+  待在途预约结束后再按规则处理（REQ-005）
+end note
+
+@enduml
