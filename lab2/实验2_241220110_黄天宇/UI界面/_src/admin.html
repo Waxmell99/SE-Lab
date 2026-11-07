@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>拾物集 · 管理后台 UI 初稿</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h12l-2 4 2 4H5"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3Z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M11 20V4M17 20v-6M22 20H2"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7Z"/><path d="M10 20h4"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16Z"/><path d="m14 5 4 4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4Z"/><path d="M12 9v5M12 17.2v.1"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 3v5h-5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 7.6 7 9 4-1.4 7-4.4 7-9V6Z"/><path d="m9 11.5 2 2 4-4"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.7l6.2-.9Z"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 8h6M8 12h8M9.5 16h5M12 8v8"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.1M3.5 12h.1M3.5 18h.1"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+</defs></svg>
+
+<div class="admin-gallery">
+
+  <!-- ============ 7. 管理员 · 商品审核 ============ -->
+  <section class="admin-screen" id="s7-audit">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">拾</div><b>拾物集 · 管理后台</b></div>
+      <div class="nav">
+        <div class="nav-item"><svg class="i"><use href="#i-grid"></use></svg>工作台</div>
+        <div class="nav-label">内容治理</div>
+        <div class="nav-item active"><svg class="i"><use href="#i-check-circle"></use></svg>商品审核
+          <span style="margin-left:auto;background:rgba(245,158,11,.18);color:#FBBF24;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">12</span></div>
+        <div class="nav-item"><svg class="i"><use href="#i-flag"></use></svg>举报处理
+          <span style="margin-left:auto;background:rgba(220,38,38,.2);color:#FCA5A5;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">4</span></div>
+        <div class="nav-item"><svg class="i"><use href="#i-ban"></use></svg>处罚与申诉
+          <span style="margin-left:auto;background:rgba(245,158,11,.18);color:#FBBF24;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">1</span></div>
+        <div class="nav-label">运营配置</div>
+        <div class="nav-item"><svg class="i"><use href="#i-folder"></use></svg>分类管理</div>
+        <div class="nav-item"><svg class="i"><use href="#i-chart"></use></svg>日志与统计</div>
+        <div class="nav-item"><svg class="i"><use href="#i-database"></use></svg>系统与备份</div>
+      </div>
+      <div class="sidebar-foot">当前角色：超级管理员<br>上次登录 2026-11-07 08:42<br>IP 10.12.3.45</div>
+    </aside>
+
+    <div class="main">
+      <div class="admin-top">
+        <div class="crumb"><b>商品审核</b>商品管理 / 审核队列</div>
+        <div class="top-right">
+          <div class="top-search"><svg class="i"><use href="#i-search"></use></svg>搜索商品 / 卖家 / 商品 ID</div>
+          <div class="icon-btn" style="background:#F3F4F6;position:relative"><svg class="i"><use href="#i-bell"></use></svg>
+            <span style="position:absolute;right:8px;top:8px;width:6px;height:6px;border-radius:50%;background:#DC2626"></span></div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="admin-avatar">管</div>
+            <div><div style="font-size:12px;font-weight:700">黄天宇</div><div style="font-size:9px;color:var(--muted)">超级管理员</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-content" style="display:flex;flex-direction:column">
+        <div class="page-head-row" style="flex:none">
+          <div>
+            <h1 class="page-title">商品审核</h1>
+            <p class="page-sub">审核通过后商品才会公开展示；驳回必须填写原因并通知卖家（REQ-022）</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost btn-sm">审核规则</button>
+            <button class="btn btn-soft btn-sm">批量通过（3）</button>
+          </div>
+        </div>
+
+        <div class="kpis" style="flex:none">
+          <div class="kpi"><div class="label">待审核</div><div class="num">12<small>件</small></div><div class="delta warn">较昨日 +3 · 其中 2 件含联系方式</div></div>
+          <div class="kpi"><div class="label">今日已通过</div><div class="num">28<small>件</small></div><div class="delta">平均审核 12 分钟</div></div>
+          <div class="kpi"><div class="label">今日驳回</div><div class="num">3<small>件</small></div><div class="delta warn">多为描述含手机号 / 二维码</div></div>
+          <div class="kpi"><div class="label">待复核申诉</div><div class="num">1<small>件</small></div><div class="delta warn">剩余处理时限 2 天</div></div>
+        </div>
+
+        <div class="split" style="margin-top:16px;flex:1;height:auto">
+          <div class="panel">
+            <div class="panel-head">
+              <div><b>待审核队列</b><div class="sub">按提交时间排序 · 已选中 1 件</div></div>
+              <span style="font-size:11px;color:var(--primary);font-weight:700">全部 12 条 ›</span>
+            </div>
+            <div class="panel-body flush">
+              <table class="table">
+                <thead><tr><th style="width:34px"><span style="display:inline-block;width:13px;height:13px;border:1.5px solid #D1D5DB;border-radius:3px"></span></th><th>商品</th><th style="width:102px">分类</th><th style="width:74px">价格</th><th style="width:78px">提交时间</th><th style="width:74px">状态</th></tr></thead>
+                <tbody>
+                  <tr class="sel">
+                    <td><span style="display:inline-flex;width:13px;height:13px;background:var(--primary);border-radius:3px;color:#fff;align-items:center;justify-content:center"><svg class="i" style="width:9px;height:9px;stroke-width:3"><use href="#i-check"></use></svg></span></td>
+                    <td><div class="td-title"><div class="thumb-sm bg-1">🎧</div><div><div class="t">索尼 WH-1000XM4 降噪耳机</div><div class="s">G10231 · 林同学 · 信用 4.9</div></div></div></td>
+                    <td class="muted">数码 / 耳机</td><td style="font-weight:800">¥899</td><td class="muted small">10:24</td><td><span class="badge st-pending">待审核</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="display:inline-block;width:13px;height:13px;border:1.5px solid #D1D5DB;border-radius:3px"></span></td>
+                    <td><div class="td-title"><div class="thumb-sm bg-2">📚</div><div><div class="t">高数教材 同济第七版 上下册</div><div class="s">G10230 · 陈同学 · 信用 4.7</div></div></div></td>
+                    <td class="muted">教材 / 公共课</td><td style="font-weight:800">¥15</td><td class="muted small">10:18</td><td><span class="badge st-pending">待审核</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="display:inline-block;width:13px;height:13px;border:1.5px solid #D1D5DB;border-radius:3px"></span></td>
+                    <td><div class="td-title"><div class="thumb-sm bg-5">🚲</div><div><div class="t">捷安特山地车 27 速 带锁</div><div class="s">G10229 · 刘同学 · 信用 4.6</div></div></div></td>
+                    <td class="muted">运动 / 自行车</td><td style="font-weight:800">¥680</td><td class="muted small">09:56</td><td><span class="badge st-pending">待审核</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="display:inline-block;width:13px;height:13px;border:1.5px solid #D1D5DB;border-radius:3px"></span></td>
+                    <td><div class="td-title"><div class="thumb-sm bg-3">💡</div><div><div class="t">小米台灯 Pro 护眼版</div><div class="s">G10228 · 周同学 · 信用 5.0</div></div></div></td>
+                    <td class="muted">生活 / 电器</td><td style="font-weight:800">¥59</td><td class="muted small">09:41</td><td><span class="badge st-pending">待审核</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="display:inline-block;width:13px;height:13px;border:1.5px solid #D1D5DB;border-radius:3px"></span></td>
+                    <td><div class="td-title"><div class="thumb-sm bg-2">📱</div><div><div class="t">iPhone 13 128G 蓝色 国行</div><div class="s">G10227 · 王同学 · 信用 4.2 · <span style="color:var(--danger)">描述含二维码</span></div></div></div></td>
+                    <td class="muted">数码 / 手机</td><td style="font-weight:800">¥2,450</td><td class="muted small">09:30</td><td><span class="badge st-pending">待审核</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="display:inline-block;width:13px;height:13px;border:1.5px solid #D1D5DB;border-radius:3px"></span></td>
+                    <td><div class="td-title"><div class="thumb-sm bg-4">🖱️</div><div><div class="t">罗技 MX Master 3S 无线鼠标</div><div class="s">G10226 · 赵同学 · 信用 4.8</div></div></div></td>
+                    <td class="muted">数码 / 电脑</td><td style="font-weight:800">¥320</td><td class="muted small">09:12</td><td><span class="badge st-pending">待审核</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="display:inline-block;width:13px;height:13px;border:1.5px solid #D1D5DB;border-radius:3px"></span></td>
+                    <td><div class="td-title"><div class="thumb-sm bg-3">🎸</div><div><div class="t">雅马哈 F310 民谣吉他</div><div class="s">G10225 · 孙同学 · 信用 4.5</div></div></div></td>
+                    <td class="muted">乐器 / 吉他</td><td style="font-weight:800">¥450</td><td class="muted small">08:58</td><td><span class="badge st-pending">待审核</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="display:inline-block;width:13px;height:13px;border:1.5px solid #D1D5DB;border-radius:3px"></span></td>
+                    <td><div class="td-title"><div class="thumb-sm bg-4">🎹</div><div><div class="t">卡西欧 CDP-S110 电钢琴</div><div class="s">G10224 · 郑同学 · 信用 4.9</div></div></div></td>
+                    <td class="muted">乐器 / 键盘</td><td style="font-weight:800">¥1,200</td><td class="muted small">08:42</td><td><span class="badge st-pending">待审核</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 14px 6px;font-size:10.5px;color:var(--muted)">
+                <span>共 12 条待审核</span><span>1 / 2 页　‹　›</span>
+              </div>
+              <div class="alert info" style="margin:0 14px 10px"><svg class="i"><use href="#i-info"></use></svg><span>审核时效：普通商品 24 小时内完成；检测到联系方式或二维码的商品自动标红，需重点核查。</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><b>审核详情</b><div class="sub">G10231 · 提交于 10:24</div></div>
+              <span class="badge st-pending">待审核</span>
+            </div>
+            <div class="panel-body">
+              <div class="detail-imgs sm">
+                <div class="im bg-1">🎧</div><div class="im bg-3">🎧</div><div class="im bg-2">📦</div>
+              </div>
+              <div style="font-size:13.5px;font-weight:800;margin-top:10px;line-height:1.4">索尼 WH-1000XM4 头戴式降噪耳机</div>
+              <div style="font-size:18px;font-weight:900;color:#E4572E;margin-top:4px">¥899 <span style="font-size:10px;color:var(--muted);font-weight:500;text-decoration:line-through">原价 ¥2,399</span></div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">卖家</span><span class="v">林同学 · 信用 4.9 · 已成交 23 笔</span></div>
+              <div class="kv"><span class="k">分类 / 成色</span><span class="v">数码 › 耳机 / 音响　·　九成新</span></div>
+              <div class="kv"><span class="k">交易地点</span><span class="v">东校区 · 图书馆南门</span></div>
+              <div class="kv"><span class="k">图片</span><span class="v">3 张 · 已通过图像机审</span></div>
+              <div class="divider"></div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:5px">商品描述</div>
+              <div style="font-size:11.5px;line-height:1.65;color:var(--ink-2)">2024 年 3 月购入，自用一年，功能完好，降噪和续航正常。耳罩无脱皮，配件齐全，可当面试听验货。</div>
+              <div class="alert info" style="margin-top:10px"><svg class="i"><use href="#i-info"></use></svg><span>机审结果：图片无违规；文本未检出手机号、微信号或外部链接。</span></div>
+              <div style="font-size:11px;color:var(--muted);margin-top:12px;margin-bottom:5px">审核意见 <span style="color:var(--muted-2)">（驳回时必填）</span></div>
+              <div class="textarea-box" style="min-height:44px">填写给卖家看的审核说明，例如：图片清晰度不足，请重新上传……</div>
+              <div class="action-row">
+                <button class="btn btn-ghost" style="color:var(--danger);border-color:#FECACA">驳回</button>
+                <button class="btn btn-primary">通过并发布</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. 管理员 · 举报与违规处理 ============ -->
+  <section class="admin-screen" id="s8-report">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">拾</div><b>拾物集 · 管理后台</b></div>
+      <div class="nav">
+        <div class="nav-item"><svg class="i"><use href="#i-grid"></use></svg>工作台</div>
+        <div class="nav-label">内容治理</div>
+        <div class="nav-item"><svg class="i"><use href="#i-check-circle"></use></svg>商品审核
+          <span style="margin-left:auto;background:rgba(245,158,11,.18);color:#FBBF24;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">12</span></div>
+        <div class="nav-item active"><svg class="i"><use href="#i-flag"></use></svg>举报处理
+          <span style="margin-left:auto;background:rgba(220,38,38,.2);color:#FCA5A5;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">4</span></div>
+        <div class="nav-item"><svg class="i"><use href="#i-ban"></use></svg>处罚与申诉
+          <span style="margin-left:auto;background:rgba(245,158,11,.18);color:#FBBF24;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">1</span></div>
+        <div class="nav-label">运营配置</div>
+        <div class="nav-item"><svg class="i"><use href="#i-folder"></use></svg>分类管理</div>
+        <div class="nav-item"><svg class="i"><use href="#i-chart"></use></svg>日志与统计</div>
+        <div class="nav-item"><svg class="i"><use href="#i-database"></use></svg>系统与备份</div>
+      </div>
+      <div class="sidebar-foot">当前角色：超级管理员<br>上次登录 2026-11-07 08:42<br>IP 10.12.3.45</div>
+    </aside>
+
+    <div class="main">
+      <div class="admin-top">
+        <div class="crumb"><b>举报与违规处理</b>内容治理 / 举报队列</div>
+        <div class="top-right">
+          <div class="top-search"><svg class="i"><use href="#i-search"></use></svg>搜索举报 / 商品 / 用户</div>
+          <div class="icon-btn" style="background:#F3F4F6;position:relative"><svg class="i"><use href="#i-bell"></use></svg>
+            <span style="position:absolute;right:8px;top:8px;width:6px;height:6px;border-radius:50%;background:#DC2626"></span></div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="admin-avatar">管</div>
+            <div><div style="font-size:12px;font-weight:700">黄天宇</div><div style="font-size:9px;color:var(--muted)">超级管理员</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-content" style="display:flex;flex-direction:column">
+        <div class="page-head-row" style="flex:none">
+          <div>
+            <h1 class="page-title">举报与违规处理</h1>
+            <p class="page-sub">判违规会联动下架商品、终止在途预约并记录处罚，操作不可直接删除（REQ-016、REQ-020）</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost btn-sm">处罚记录</button>
+            <button class="btn btn-ghost btn-sm">处理规范</button>
+          </div>
+        </div>
+
+        <div class="kpis" style="flex:none">
+          <div class="kpi"><div class="label">待处理举报</div><div class="num">4<small>条</small></div><div class="delta warn">1 条已超 24 小时</div></div>
+          <div class="kpi"><div class="label">今日已处理</div><div class="num">9<small>条</small></div><div class="delta">不受理 5 · 警告 2 · 违规 2</div></div>
+          <div class="kpi"><div class="label">待复核申诉</div><div class="num">1<small>条</small></div><div class="delta warn">卖家对判违规提出异议</div></div>
+          <div class="kpi"><div class="label">本月违规率</div><div class="num">0.8<small>%</small></div><div class="delta">较上月 -0.2%</div></div>
+        </div>
+
+        <div class="split" style="margin-top:16px;flex:1;height:auto">
+          <div class="panel">
+            <div class="panel-head" style="padding-bottom:0;border-bottom:0">
+              <div style="display:flex;gap:20px">
+                <div style="font-size:12.5px;font-weight:800;color:var(--primary);padding-bottom:12px;border-bottom:2.5px solid var(--primary)">待处理 <span style="font-size:10px;color:var(--danger)">4</span></div>
+                <div style="font-size:12.5px;color:var(--muted);padding-bottom:12px">已处理</div>
+                <div style="font-size:12.5px;color:var(--muted);padding-bottom:12px">申诉复核 <span style="font-size:10px;background:var(--warn-soft);color:var(--warn);padding:1px 5px;border-radius:5px">1</span></div>
+              </div>
+              <span style="font-size:10.5px;color:var(--muted);padding-bottom:12px">按举报时间排序</span>
+            </div>
+            <div class="panel-body flush" style="border-top:1px solid var(--line)">
+              <table class="table">
+                <thead><tr><th>举报对象</th><th style="width:118px">举报原因</th><th style="width:88px">举报人</th><th style="width:64px">时间</th><th style="width:62px">状态</th></tr></thead>
+                <tbody>
+                  <tr class="sel">
+                    <td><div class="td-title"><div class="thumb-sm bg-1">🎧</div><div><div class="t">索尼 WH-1000XM4 降噪耳机</div><div class="s">R20261107-004 · 商品 G10231</div></div></div></td>
+                    <td><span class="badge st-violation">描述不符</span></td><td class="muted small">李同学</td><td class="muted small">10:40</td><td><span class="badge st-pending">待处理</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="td-title"><div class="thumb-sm bg-2">📱</div><div><div class="t">iPhone 13 128G 蓝色 国行</div><div class="s">R20261107-003 · 商品 G10227</div></div></div></td>
+                    <td><span class="badge st-pending">引导私下交易</span></td><td class="muted small">周同学</td><td class="muted small">10:12</td><td><span class="badge st-pending">待处理</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="td-title"><div class="thumb-sm bg-3">🎸</div><div><div class="t">雅马哈 F310 民谣吉他</div><div class="s">R20261106-018 · 商品 G10225</div></div></div></td>
+                    <td><span class="badge st-violation">疑似假货</span></td><td class="muted small">孙同学</td><td class="muted small">昨天</td><td><span class="badge st-pending">待处理</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="td-title"><div class="thumb-sm bg-4">🖱️</div><div><div class="t">罗技 MX Master 3S 无线鼠标</div><div class="s">R20261106-016 · 商品 G10226</div></div></div></td>
+                    <td><span class="badge st-draft">恶意举报</span></td><td class="muted small">王同学</td><td class="muted small">昨天</td><td><span class="badge st-pending">待处理</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="td-title"><div class="thumb-sm bg-5">🚲</div><div><div class="t">捷安特山地车 27 速 带锁</div><div class="s">R20261106-012 · 商品 G10229</div></div></div></td>
+                    <td><span class="badge st-draft">重复发布</span></td><td class="muted small">陈同学</td><td class="muted small">昨天</td><td><span class="badge st-pending">待处理</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:10.5px;color:var(--muted)">
+                <span>共 4 条待处理</span><span>1 / 1 页　‹　›</span>
+              </div>
+              <div style="border-top:1px solid var(--line);margin:0 14px;padding:12px 2px 10px">
+                <div style="font-size:11px;font-weight:800;margin-bottom:9px">本月举报原因分布 <span style="font-weight:500;color:var(--muted);font-size:10px">共 27 条</span></div>
+                <div class="sb-row" style="margin-bottom:7px"><span class="nm" style="width:84px">描述不符</span><div class="sb-track"><div class="sb-fill" style="width:74%;background:#0E7C66"></div></div><span class="val">10</span></div>
+                <div class="sb-row" style="margin-bottom:7px"><span class="nm" style="width:84px">引导私下交易</span><div class="sb-track"><div class="sb-fill" style="width:52%;background:#F59E0B"></div></div><span class="val">7</span></div>
+                <div class="sb-row" style="margin-bottom:7px"><span class="nm" style="width:84px">疑似假货</span><div class="sb-track"><div class="sb-fill" style="width:44%;background:#DC2626"></div></div><span class="val">6</span></div>
+                <div class="sb-row"><span class="nm" style="width:84px">其他</span><div class="sb-track"><div class="sb-fill" style="width:30%;background:#9CA3AF"></div></div><span class="val">4</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><b>举报详情</b><div class="sub">R20261107-004 · 10:40 提交</div></div>
+              <span class="badge st-pending">待处理</span>
+            </div>
+            <div class="panel-body">
+              <div style="display:flex;gap:10px;align-items:center;background:#F9FAFB;border-radius:10px;padding:10px">
+                <div class="thumb-sm bg-1" style="width:44px;height:44px;font-size:20px">🎧</div>
+                <div style="flex:1">
+                  <div style="font-size:12px;font-weight:800">索尼 WH-1000XM4 降噪耳机</div>
+                  <div style="font-size:10px;color:var(--muted);margin-top:3px">卖家 林同学 · ¥899 · 已发布 · 在途 1 条（剩余 46h）</div>
+                </div>
+                <span style="font-size:10.5px;color:var(--primary);font-weight:700">查看商品 ›</span>
+              </div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">举报人</span><span class="v">李同学 · 买家 · 信用 5.0</span></div>
+              <div class="kv"><span class="k">举报原因</span><span class="v" style="color:var(--danger)">描述不符（耳罩脱皮未说明）</span></div>
+              <div style="font-size:11px;color:var(--muted);margin-top:10px;margin-bottom:5px">举报描述</div>
+              <div style="font-size:11.5px;line-height:1.65;color:var(--ink-2);background:#FAFAFA;border-radius:9px;padding:9px 11px">卖家描述写“耳罩无脱皮”，但今天面交时发现两侧耳罩明显脱皮，与描述不符。希望平台核实处理。</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:10px;margin-bottom:6px">证据图片</div>
+              <div class="detail-imgs xs" style="grid-template-columns:repeat(4,1fr)">
+                <div class="im bg-1" style="font-size:20px">🎧</div><div class="im bg-3" style="font-size:20px">🖼️</div><div class="im bg-4" style="font-size:20px">🖼️</div><div class="im" style="background:#F3F4F6;font-size:10px;color:var(--muted)">+1</div>
+              </div>
+              <div class="divider"></div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:6px">处理结论</div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:8px"><span style="width:13px;height:13px;border:1.5px solid #D1D5DB;border-radius:50%"></span>不受理（证据不足 / 重复举报）</div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:8px"><span style="width:13px;height:13px;border:1.5px solid #D1D5DB;border-radius:50%"></span>警告卖家（保留商品，通知整改）</div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;padding:4px 9px;border:1.5px solid #BCE3D8;background:var(--primary-soft);border-radius:8px;color:var(--primary-dark);font-weight:700"><span style="width:13px;height:13px;border:4px solid var(--primary);border-radius:50%"></span>判违规并下架（终止在途预约 + 记违规 1 次）</div>
+              </div>
+              <div class="alert danger" style="margin-top:8px"><svg class="i"><use href="#i-alert"></use></svg><span>判违规将下架商品、终止 1 条在途预约并记 1 次违规，卖家可在 7 天内申诉。</span></div>
+              <div class="action-row">
+                <button class="btn btn-ghost">暂存</button>
+                <button class="btn btn-danger">提交处理</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. 管理员 · 日志与统计 ============ -->
+  <section class="admin-screen" id="s9-stats">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">拾</div><b>拾物集 · 管理后台</b></div>
+      <div class="nav">
+        <div class="nav-item"><svg class="i"><use href="#i-grid"></use></svg>工作台</div>
+        <div class="nav-label">内容治理</div>
+        <div class="nav-item"><svg class="i"><use href="#i-check-circle"></use></svg>商品审核
+          <span style="margin-left:auto;background:rgba(245,158,11,.18);color:#FBBF24;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">12</span></div>
+        <div class="nav-item"><svg class="i"><use href="#i-flag"></use></svg>举报处理
+          <span style="margin-left:auto;background:rgba(220,38,38,.2);color:#FCA5A5;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">4</span></div>
+        <div class="nav-item"><svg class="i"><use href="#i-ban"></use></svg>处罚与申诉
+          <span style="margin-left:auto;background:rgba(245,158,11,.18);color:#FBBF24;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">1</span></div>
+        <div class="nav-label">运营配置</div>
+        <div class="nav-item"><svg class="i"><use href="#i-folder"></use></svg>分类管理</div>
+        <div class="nav-item active"><svg class="i"><use href="#i-chart"></use></svg>日志与统计</div>
+        <div class="nav-item"><svg class="i"><use href="#i-database"></use></svg>系统与备份</div>
+      </div>
+      <div class="sidebar-foot">当前角色：超级管理员<br>上次登录 2026-11-07 08:42<br>IP 10.12.3.45</div>
+    </aside>
+
+    <div class="main">
+      <div class="admin-top">
+        <div class="crumb"><b>日志与统计</b>运营配置 / 数据看板</div>
+        <div class="top-right">
+          <div class="top-search"><svg class="i"><use href="#i-search"></use></svg>搜索日志 / 操作人 / IP</div>
+          <div class="icon-btn" style="background:#F3F4F6"><svg class="i"><use href="#i-bell"></use></svg></div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="admin-avatar">管</div>
+            <div><div style="font-size:12px;font-weight:700">黄天宇</div><div style="font-size:9px;color:var(--muted)">超级管理员</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-content" style="display:flex;flex-direction:column">
+        <div class="page-head-row" style="flex:none">
+          <div>
+            <h1 class="page-title">日志与统计</h1>
+            <p class="page-sub">统计允许 5 分钟延迟，以完成时间与成交价为准；操作日志只追加、不可改删（REQ-023、REQ-024、REQ-028）</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost btn-sm"><svg class="i" style="width:14px;height:14px"><use href="#i-calendar"></use></svg>近 7 天</button>
+            <button class="btn btn-soft btn-sm"><svg class="i" style="width:14px;height:14px"><use href="#i-download"></use></svg>导出报表</button>
+          </div>
+        </div>
+
+        <div class="kpis" style="flex:none">
+          <div class="kpi"><div class="label">累计成交额</div><div class="num">¥128,640</div><div class="delta">近 30 天 +12.4%</div></div>
+          <div class="kpi"><div class="label">本月成交</div><div class="num">86<small>笔</small></div><div class="delta">较上月 +8 笔</div></div>
+          <div class="kpi"><div class="label">本月新增用户</div><div class="num">42<small>人</small></div><div class="delta">其中卖家 18 人</div></div>
+          <div class="kpi"><div class="label">违规率</div><div class="num">0.8<small>%</small></div><div class="delta">较上月 -0.2%</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:16px;height:248px;margin-top:16px;flex:none">
+          <div class="chart-card">
+            <div class="chart-title">成交趋势 <span>近 7 天 · 单位：笔 / 日</span></div>
+            <svg viewBox="0 0 660 190" style="width:100%;height:178px;margin-top:4px">
+              <defs>
+                <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#12A88A" stop-opacity=".26"/>
+                  <stop offset="1" stop-color="#12A88A" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g stroke="#F1F3F5" stroke-width="1">
+                <line x1="40" y1="36" x2="640" y2="36"/><line x1="40" y1="78" x2="640" y2="78"/>
+                <line x1="40" y1="120" x2="640" y2="120"/><line x1="40" y1="160" x2="640" y2="160"/>
+              </g>
+              <g font-size="9" fill="#9CA3AF" text-anchor="end">
+                <text x="31" y="39">90</text><text x="31" y="81">60</text><text x="31" y="123">30</text><text x="31" y="163">0</text>
+              </g>
+              <path d="M40,112 L135,97 L230,107 L325,73 L420,84 L515,58 L610,40 L610,160 L40,160 Z" fill="url(#area)"/>
+              <polyline points="40,112 135,97 230,107 325,73 420,84 515,58 610,40" fill="none" stroke="#0E7C66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="#fff" stroke="#0E7C66" stroke-width="2">
+                <circle cx="40" cy="112" r="3.5"/><circle cx="135" cy="97" r="3.5"/><circle cx="230" cy="107" r="3.5"/>
+                <circle cx="325" cy="73" r="3.5"/><circle cx="420" cy="84" r="3.5"/><circle cx="515" cy="58" r="3.5"/><circle cx="610" cy="40" r="3.5"/>
+              </g>
+              <g font-size="9" fill="#9CA3AF" text-anchor="middle">
+                <text x="40" y="172">11-01</text><text x="135" y="172">11-02</text><text x="230" y="172">11-03</text>
+                <text x="325" y="172">11-04</text><text x="420" y="172">11-05</text><text x="515" y="172">11-06</text><text x="610" y="172">11-07</text>
+              </g>
+              <g font-size="9" fill="#0E7C66" font-weight="700" text-anchor="middle">
+                <text x="610" y="30">86</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-title">商品状态分布 <span>当前时刻 · 共 600 件</span></div>
+            <div class="status-bars">
+              <div class="sb-row"><span class="nm">已成交</span><div class="sb-track"><div class="sb-fill" style="width:69%;background:#7C3AED"></div></div><span class="val">412</span></div>
+              <div class="sb-row"><span class="nm">已发布</span><div class="sb-track"><div class="sb-fill" style="width:21%;background:#0E7C66"></div></div><span class="val">128</span></div>
+              <div class="sb-row"><span class="nm">已预约</span><div class="sb-track"><div class="sb-fill" style="width:6%;background:#2563EB"></div></div><span class="val">36</span></div>
+              <div class="sb-row"><span class="nm">待审核</span><div class="sb-track"><div class="sb-fill" style="width:3.5%;background:#F59E0B"></div></div><span class="val">12</span></div>
+              <div class="sb-row"><span class="nm">已下架</span><div class="sb-track"><div class="sb-fill" style="width:2.5%;background:#9CA3AF"></div></div><span class="val">9</span></div>
+              <div class="sb-row"><span class="nm">违规</span><div class="sb-track"><div class="sb-fill" style="width:1.5%;background:#DC2626"></div></div><span class="val">3</span></div>
+            </div>
+            <div class="alert ok" style="margin-top:14px"><svg class="i"><use href="#i-info"></use></svg><span>已删除 / 已注销账号的商品不计入统计；数据每 5 分钟刷新。</span></div>
+          </div>
+        </div>
+
+        <div class="panel" style="flex:1;margin-top:16px;min-height:0">
+          <div class="panel-head">
+            <div><b>最近操作日志</b><div class="sub">全部管理员 · 只追加，不可修改或删除</div></div>
+            <div style="display:flex;gap:10px;font-size:10.5px;color:var(--primary);font-weight:700">
+              <span>安全日志</span><span>查看全部 ›</span>
+            </div>
+          </div>
+          <div class="panel-body flush">
+            <table class="table">
+              <thead><tr><th style="width:76px">时间</th><th style="width:80px">操作人</th><th style="width:96px">角色</th><th>操作</th><th style="width:130px">对象</th><th style="width:104px">来源 IP</th><th style="width:58px">结果</th></tr></thead>
+              <tbody>
+                <tr><td class="muted small mono">10:52:14</td><td>黄天宇</td><td class="muted">超级管理员</td><td>审核通过商品</td><td class="mono">商品 #G10231</td><td class="mono muted">10.12.3.45</td><td><span class="badge st-published">成功</span></td></tr>
+                <tr><td class="muted small mono">10:48:02</td><td>黄天宇</td><td class="muted">超级管理员</td><td>驳回商品（描述含二维码）</td><td class="mono">商品 #G10230</td><td class="mono muted">10.12.3.45</td><td><span class="badge st-published">成功</span></td></tr>
+                <tr><td class="muted small mono">10:41:37</td><td>李审核</td><td class="muted">审核员</td><td>判定违规并下架</td><td class="mono">商品 #G10228</td><td class="mono muted">10.12.3.46</td><td><span class="badge st-published">成功</span></td></tr>
+                <tr><td class="muted small mono">10:35:10</td><td>系统</td><td class="muted">定时任务</td><td>自动取消超时预约</td><td class="mono">预约 #R8821</td><td class="mono muted">—</td><td><span class="badge st-published">成功</span></td></tr>
+                <tr><td class="muted small mono">10:30:55</td><td>王管理</td><td class="muted">运营</td><td>停用二级分类</td><td class="mono">分类 #C12</td><td class="mono muted">10.12.3.47</td><td><span class="badge st-published">成功</span></td></tr>
+                <tr><td class="muted small mono">10:24:09</td><td>李审核</td><td class="muted">审核员</td><td>登录后台（密码错误）</td><td class="mono">账号 #A003</td><td class="mono muted">10.12.3.46</td><td><span class="badge st-violation">失败</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. 管理员 · 分类与系统 ============ -->
+  <section class="admin-screen" id="s10-system">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">拾</div><b>拾物集 · 管理后台</b></div>
+      <div class="nav">
+        <div class="nav-item"><svg class="i"><use href="#i-grid"></use></svg>工作台</div>
+        <div class="nav-label">内容治理</div>
+        <div class="nav-item"><svg class="i"><use href="#i-check-circle"></use></svg>商品审核
+          <span style="margin-left:auto;background:rgba(245,158,11,.18);color:#FBBF24;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">12</span></div>
+        <div class="nav-item"><svg class="i"><use href="#i-flag"></use></svg>举报处理
+          <span style="margin-left:auto;background:rgba(220,38,38,.2);color:#FCA5A5;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">4</span></div>
+        <div class="nav-item"><svg class="i"><use href="#i-ban"></use></svg>处罚与申诉
+          <span style="margin-left:auto;background:rgba(245,158,11,.18);color:#FBBF24;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">1</span></div>
+        <div class="nav-label">运营配置</div>
+        <div class="nav-item active"><svg class="i"><use href="#i-folder"></use></svg>分类管理</div>
+        <div class="nav-item"><svg class="i"><use href="#i-chart"></use></svg>日志与统计</div>
+        <div class="nav-item"><svg class="i"><use href="#i-database"></use></svg>系统与备份</div>
+      </div>
+      <div class="sidebar-foot">当前角色：超级管理员<br>上次登录 2026-11-07 08:42<br>IP 10.12.3.45</div>
+    </aside>
+
+    <div class="main">
+      <div class="admin-top">
+        <div class="crumb"><b>分类与系统</b>运营配置 / 分类管理</div>
+        <div class="top-right">
+          <div class="top-search"><svg class="i"><use href="#i-search"></use></svg>搜索分类 / 任务 / 备份</div>
+          <div class="icon-btn" style="background:#F3F4F6"><svg class="i"><use href="#i-bell"></use></svg></div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="admin-avatar">管</div>
+            <div><div style="font-size:12px;font-weight:700">黄天宇</div><div style="font-size:9px;color:var(--muted)">超级管理员</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-content" style="display:flex;flex-direction:column">
+        <div class="page-head-row" style="flex:none">
+          <div>
+            <h1 class="page-title">分类与系统</h1>
+            <p class="page-sub">两级分类维护（REQ-018）· 备份保留 30 天（REQ-026）· 定时任务失败自动重试（REQ-027）</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost btn-sm">操作记录</button>
+            <button class="btn btn-primary btn-sm"><svg class="i" style="width:14px;height:14px"><use href="#i-plus"></use></svg>新增一级分类</button>
+          </div>
+        </div>
+
+        <div class="split-2" style="margin-top:2px;flex:1;height:auto">
+          <div class="panel">
+            <div class="panel-head">
+              <div><b>分类管理</b><div class="sub">停用后该分类下商品不可再发布 · 非空分类不可删除</div></div>
+              <span style="font-size:10.5px;color:var(--primary);font-weight:700">展开全部 ›</span>
+            </div>
+            <div class="panel-body">
+              <div class="tree">
+                <div class="tree-item parent"><svg class="i" style="width:14px;height:14px;color:var(--muted)"><use href="#i-down"></use></svg>数码<span class="cnt">128 件</span><span class="ops"><svg class="i"><use href="#i-plus"></use></svg><svg class="i"><use href="#i-edit"></use></svg></span></div>
+                <div class="tree-item child"><span style="color:var(--muted-2)">└</span>手机<span class="cnt">36</span></div>
+                <div class="tree-item child"><span style="color:var(--muted-2)">└</span>电脑 / 平板<span class="cnt">28</span></div>
+                <div class="tree-item child"><span style="color:var(--muted-2)">└</span>耳机 / 音响<span class="cnt">41</span></div>
+                <div class="tree-item child"><span style="color:var(--muted-2)">└</span>相机 / 摄影<span class="cnt">23</span></div>
+                <div class="tree-item parent"><svg class="i" style="width:14px;height:14px;color:var(--muted)"><use href="#i-down"></use></svg>教材<span class="cnt">74 件</span><span class="ops"><svg class="i"><use href="#i-plus"></use></svg><svg class="i"><use href="#i-edit"></use></svg></span></div>
+                <div class="tree-item child"><span style="color:var(--muted-2)">└</span>公共课<span class="cnt">30</span></div>
+                <div class="tree-item child"><span style="color:var(--muted-2)">└</span>专业课<span class="cnt">26</span></div>
+                <div class="tree-item child"><span style="color:var(--muted-2)">└</span>考研资料<span class="cnt">18</span></div>
+                <div class="tree-item parent"><svg class="i" style="width:14px;height:14px;color:var(--muted)"><use href="#i-down"></use></svg>生活<span class="cnt">52 件</span><span class="ops"><svg class="i"><use href="#i-plus"></use></svg><svg class="i"><use href="#i-edit"></use></svg></span></div>
+                <div class="tree-item child"><span style="color:var(--muted-2)">└</span>宿舍用品<span class="cnt">24</span></div>
+                <div class="tree-item child"><span style="color:var(--muted-2)">└</span>电器<span class="cnt">17</span></div>
+                <div class="tree-item parent"><svg class="i" style="width:14px;height:14px;color:var(--muted)"><use href="#i-down"></use></svg>运动<span class="cnt">38 件</span><span class="ops"><svg class="i"><use href="#i-plus"></use></svg><svg class="i"><use href="#i-edit"></use></svg></span></div>
+                <div class="tree-item child"><span style="color:var(--muted-2)">└</span>自行车<span class="cnt">15</span></div>
+                <div class="tree-item child"><span style="color:var(--muted-2)">└</span>健身器材<span class="cnt">9</span></div>
+                <div class="tree-item parent"><svg class="i" style="width:14px;height:14px;color:var(--muted)"><use href="#i-down"></use></svg>乐器<span class="cnt">12 件</span><span class="ops"><svg class="i"><use href="#i-plus"></use></svg><svg class="i"><use href="#i-edit"></use></svg></span></div>
+                <div class="tree-item child"><span style="color:var(--muted-2)">└</span>吉他<span class="cnt">5</span></div>
+                <div class="tree-item parent disabled"><svg class="i" style="width:14px;height:14px;color:var(--muted-2)"><use href="#i-right"></use></svg>虚拟物品（已停用）<span class="cnt">0</span><span class="ops"><svg class="i"><use href="#i-plus"></use></svg><svg class="i"><use href="#i-edit"></use></svg></span></div>
+              </div>
+              <div class="alert info" style="margin-top:10px"><svg class="i"><use href="#i-info"></use></svg><span>删除分类前需先迁移或下架其下商品；停用只影响新发布，不影响已发布商品。</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+            <div class="panel" style="flex:none;height:298px">
+              <div class="panel-head">
+                <div><b>备份与恢复</b><div class="sub">每日全量 + 每小时增量 · 保留 30 天</div></div>
+                <span class="badge st-published"><span class="dot"></span>运行正常</span>
+              </div>
+              <div class="panel-body">
+                <div class="backup-row"><span class="k">最近全量备份</span><span class="v"><span class="dot-ok"></span>2026-11-07 03:00 · 成功</span></div>
+                <div class="backup-row"><span class="k">最近增量备份</span><span class="v"><span class="dot-ok"></span>2026-11-07 10:00 · 成功</span></div>
+                <div class="backup-row"><span class="k">可恢复时间点</span><span class="v">最近 24 小时 · 25 个</span></div>
+                <div class="backup-row"><span class="k">存储占用</span><span class="v">2.4 GB / 20 GB</span></div>
+                <div class="sb-track" style="margin-top:6px"><div class="sb-fill" style="width:12%;background:linear-gradient(90deg,#0E7C66,#12A88A)"></div></div>
+                <div class="action-row">
+                  <button class="btn btn-ghost"><svg class="i" style="width:14px;height:14px"><use href="#i-refresh"></use></svg>立即全量备份</button>
+                  <button class="btn btn-soft">按时间点恢复</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" style="flex:1;min-height:0">
+              <div class="panel-head">
+                <div><b>定时任务</b><div class="sub">每 10 分钟扫描 · 连续 3 次失败报警</div></div>
+                <span style="font-size:10.5px;color:var(--primary);font-weight:700">任务配置 ›</span>
+              </div>
+              <div class="panel-body flush">
+                <table class="table">
+                  <thead><tr><th>任务</th><th style="width:104px">调度</th><th style="width:96px">上次执行</th><th style="width:76px">状态</th></tr></thead>
+                  <tbody>
+                    <tr><td><div style="font-weight:700">48 小时未给货提醒</div><div class="s muted small">向买卖双方发站内消息</div></td><td class="muted small">每 10 分钟</td><td class="muted small mono">10:50</td><td><span class="badge st-published">成功</span></td></tr>
+                    <tr><td><div style="font-weight:700">72 小时未给货自动取消</div><div class="s muted small">释放商品为“已发布”</div></td><td class="muted small">每 10 分钟</td><td class="muted small mono">10:50</td><td><span class="badge st-published">成功</span></td></tr>
+                    <tr><td><div style="font-weight:700">72 小时未确认自动完成</div><div class="s muted small">写入成交价并完成交易</div></td><td class="muted small">每 10 分钟</td><td class="muted small mono">10:40</td><td><span class="badge st-pending">重试 1/3</span></td></tr>
+                    <tr><td><div style="font-weight:700">每日全量备份</div><div class="s muted small">保留 30 天</div></td><td class="muted small">每日 03:00</td><td class="muted small mono">03:00</td><td><span class="badge st-published">成功</span></td></tr>
+                    <tr><td><div style="font-weight:700">每小时增量备份</div><div class="s muted small">对象存储</div></td><td class="muted small">每小时</td><td class="muted small mono">10:00</td><td><span class="badge st-published">成功</span></td></tr>
+                  </tbody>
+                </table>
+                <div class="alert warn" style="margin:10px 14px"><svg class="i"><use href="#i-alert"></use></svg><span>“72 小时未确认自动完成”上次执行超时，已自动重试；连续 3 次失败将通知管理员。</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11. 管理员 · 处罚与申诉 ============ -->
+  <section class="admin-screen" id="s11-appeal">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">拾</div><b>拾物集 · 管理后台</b></div>
+      <div class="nav">
+        <div class="nav-item"><svg class="i"><use href="#i-grid"></use></svg>工作台</div>
+        <div class="nav-label">内容治理</div>
+        <div class="nav-item"><svg class="i"><use href="#i-check-circle"></use></svg>商品审核
+          <span style="margin-left:auto;background:rgba(245,158,11,.18);color:#FBBF24;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">12</span></div>
+        <div class="nav-item"><svg class="i"><use href="#i-flag"></use></svg>举报处理
+          <span style="margin-left:auto;background:rgba(220,38,38,.2);color:#FCA5A5;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">4</span></div>
+        <div class="nav-item active"><svg class="i"><use href="#i-ban"></use></svg>处罚与申诉
+          <span style="margin-left:auto;background:rgba(245,158,11,.18);color:#FBBF24;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">1</span></div>
+        <div class="nav-label">运营配置</div>
+        <div class="nav-item"><svg class="i"><use href="#i-folder"></use></svg>分类管理</div>
+        <div class="nav-item"><svg class="i"><use href="#i-chart"></use></svg>日志与统计</div>
+        <div class="nav-item"><svg class="i"><use href="#i-database"></use></svg>系统与备份</div>
+      </div>
+      <div class="sidebar-foot">当前角色：超级管理员<br>上次登录 2026-11-07 08:42<br>IP 10.12.3.45</div>
+    </aside>
+
+    <div class="main">
+      <div class="admin-top">
+        <div class="crumb"><b>处罚与申诉</b>内容治理 / 申诉复核</div>
+        <div class="top-right">
+          <div class="top-search"><svg class="i"><use href="#i-search"></use></svg>搜索用户 / 处罚 / 申诉</div>
+          <div class="icon-btn" style="background:#F3F4F6;position:relative"><svg class="i"><use href="#i-bell"></use></svg>
+            <span style="position:absolute;right:8px;top:8px;width:6px;height:6px;border-radius:50%;background:#DC2626"></span></div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="admin-avatar">管</div>
+            <div><div style="font-size:12px;font-weight:700">黄天宇</div><div style="font-size:9px;color:var(--muted)">超级管理员</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-content" style="display:flex;flex-direction:column">
+        <div class="page-head-row" style="flex:none">
+          <div>
+            <h1 class="page-title">处罚与申诉</h1>
+            <p class="page-sub">封号会下架在售商品；申诉通过恢复为“已下架”；管理员撤回写入日志并留痕（REQ-005、REQ-031）</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost btn-sm">处罚规则</button>
+            <button class="btn btn-ghost btn-sm">导出记录</button>
+          </div>
+        </div>
+
+        <div class="kpis" style="flex:none">
+          <div class="kpi"><div class="label">待复核申诉</div><div class="num">1<small>条</small></div><div class="delta warn">剩余处理时限 6 天</div></div>
+          <div class="kpi"><div class="label">本月处罚</div><div class="num">6<small>次</small></div><div class="delta">警告 3 · 封号 2 · 判违规 1</div></div>
+          <div class="kpi"><div class="label">当前封禁账号</div><div class="num">2<small>个</small></div><div class="delta">其中 1 个 7 天临时封禁</div></div>
+          <div class="kpi"><div class="label">本月申诉</div><div class="num">2<small>条</small></div><div class="delta">通过 1 · 维持 1</div></div>
+        </div>
+
+        <div class="split" style="margin-top:16px;flex:1;height:auto">
+          <div class="panel">
+            <div class="panel-head" style="padding-bottom:0;border-bottom:0">
+              <div style="display:flex;gap:20px">
+                <div style="font-size:12.5px;font-weight:800;color:var(--primary);padding-bottom:12px;border-bottom:2.5px solid var(--primary)">处罚记录</div>
+                <div style="font-size:12.5px;color:var(--muted);padding-bottom:12px">申诉复核 <span style="font-size:10px;background:var(--danger-soft);color:var(--danger);padding:1px 5px;border-radius:5px">1</span></div>
+                <div style="font-size:12.5px;color:var(--muted);padding-bottom:12px">已撤回</div>
+              </div>
+              <span style="font-size:10.5px;color:var(--muted);padding-bottom:12px">近 30 天</span>
+            </div>
+            <div class="panel-body flush" style="border-top:1px solid var(--line)">
+              <table class="table">
+                <thead><tr><th>用户</th><th style="width:84px">处罚</th><th>原因</th><th style="width:72px">操作人</th><th style="width:100px">时间</th><th style="width:70px">状态</th></tr></thead>
+                <tbody>
+                  <tr class="sel">
+                    <td><div class="td-title"><div class="avatar" style="width:32px;height:32px;font-size:12px">林</div><div><div class="t">林同学</div><div class="s">信用 4.9 · 卖家</div></div></div></td>
+                    <td><span class="badge st-violation">判违规</span></td><td class="muted small">商品描述不符，在途预约终止</td><td class="muted small">李审核</td><td class="muted small">11-07 10:41</td><td><span class="badge st-pending">申诉中</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="td-title"><div class="avatar bg-2" style="width:32px;height:32px;font-size:12px">王</div><div><div class="t">王同学</div><div class="s">信用 4.2 · 卖家</div></div></div></td>
+                    <td><span class="badge st-pending">警告</span></td><td class="muted small">商品描述含手机号</td><td class="muted small">黄天宇</td><td class="muted small">11-06 16:20</td><td><span class="badge st-published">生效中</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="td-title"><div class="avatar bg-3" style="width:32px;height:32px;font-size:12px">赵</div><div><div class="t">赵同学</div><div class="s">信用 3.8 · 卖家</div></div></div></td>
+                    <td><span class="badge st-violation">封号 7 天</span></td><td class="muted small">多次引导买家私下转账</td><td class="muted small">黄天宇</td><td class="muted small">11-05 14:02</td><td><span class="badge st-published">生效中</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="td-title"><div class="avatar bg-4" style="width:32px;height:32px;font-size:12px">孙</div><div><div class="t">孙同学</div><div class="s">信用 4.5 · 卖家</div></div></div></td>
+                    <td><span class="badge st-pending">警告</span></td><td class="muted small">商品图片与实物不符</td><td class="muted small">李审核</td><td class="muted small">11-04 11:30</td><td><span class="badge st-draft">申诉中</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="td-title"><div class="avatar bg-5" style="width:32px;height:32px;font-size:12px">周</div><div><div class="t">周同学</div><div class="s">信用 4.7 · 卖家</div></div></div></td>
+                    <td><span class="badge st-violation">判违规</span></td><td class="muted small">疑似假货（已申诉通过）</td><td class="muted small">李审核</td><td class="muted small">11-03 09:12</td><td><span class="badge st-taken">已撤回</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 14px 7px;font-size:10.5px;color:var(--muted)">
+                <span>共 6 条处罚记录</span><span>1 / 1 页　‹　›</span>
+              </div>
+              <div style="border-top:1px solid var(--line);margin:0 14px;padding:12px 2px 10px">
+                <div style="font-size:11px;font-weight:800;margin-bottom:9px">本月处罚构成 <span style="font-weight:500;color:var(--muted);font-size:10px">共 6 次</span></div>
+                <div class="sb-row" style="margin-bottom:7px"><span class="nm" style="width:64px">警告</span><div class="sb-track"><div class="sb-fill" style="width:50%;background:#F59E0B"></div></div><span class="val">3</span></div>
+                <div class="sb-row" style="margin-bottom:7px"><span class="nm" style="width:64px">封号</span><div class="sb-track"><div class="sb-fill" style="width:33%;background:#DC2626"></div></div><span class="val">2</span></div>
+                <div class="sb-row"><span class="nm" style="width:64px">判违规</span><div class="sb-track"><div class="sb-fill" style="width:17%;background:#7C3AED"></div></div><span class="val">1</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><b>申诉复核</b><div class="sub">AP20261107-001 · 11-07 11:02 提交</div></div>
+              <span class="badge st-pending">待复核</span>
+            </div>
+            <div class="panel-body">
+              <div style="display:flex;gap:10px;align-items:center;background:#F9FAFB;border-radius:10px;padding:9px 10px">
+                <div class="avatar" style="width:36px;height:36px;font-size:13px">林</div>
+                <div style="flex:1">
+                  <div style="font-size:12px;font-weight:800">林同学 · 信用 4.9</div>
+                  <div style="font-size:10px;color:var(--muted);margin-top:2px">关联处罚：判违规并下架 · #G10231 · 剩余 6 天</div>
+                </div>
+                <span style="font-size:10.5px;color:var(--primary);font-weight:700">查看商品 ›</span>
+              </div>
+              <div class="divider"></div>
+              <div class="kv"><span class="k">原处理人</span><span class="v">李审核 · 审核员　|　申诉时限：7 天内</span></div>
+              <div style="font-size:11px;color:var(--muted);margin-top:8px;margin-bottom:5px">申诉理由</div>
+              <div style="font-size:11.5px;line-height:1.6;color:var(--ink-2);background:#FAFAFA;border-radius:9px;padding:8px 10px">耳罩脱皮是运输过程中造成的，发货前已拍照留存；商品描述写“无脱皮”确实不准确，但并非故意隐瞒，希望从轻处理。</div>
+              <div style="display:flex;gap:10px;align-items:center;margin-top:9px">
+                <div class="detail-imgs xs" style="grid-template-columns:repeat(3,74px);flex:1">
+                  <div class="im bg-1" style="font-size:18px">🎧</div><div class="im bg-3" style="font-size:18px">📦</div><div class="im bg-2" style="font-size:18px">🖼️</div>
+                </div>
+                <div style="font-size:10px;color:var(--muted);line-height:1.6">卖家上传<br>3 张凭证</div>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:10px;margin-bottom:4px">处理时间线</div>
+              <div class="timeline">
+                <div class="tl-item on"><b>11-07 10:41</b>　李审核判违规并下架，终止 1 条在途预约</div>
+                <div class="tl-item on"><b>11-07 11:02</b>　卖家提交申诉，附 3 张凭证</div>
+                <div class="tl-item"><b>11-07 11:05</b>　系统通知买卖双方，进入复核队列</div>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:8px;margin-bottom:5px">复核结论</div>
+              <div style="display:flex;flex-direction:column;gap:5px">
+                <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:8px"><span style="width:13px;height:13px;border:1.5px solid #D1D5DB;border-radius:50%"></span>维持原判（商品保持违规下架）</div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:8px"><span style="width:13px;height:13px;border:1.5px solid #D1D5DB;border-radius:50%"></span>改判警告（商品仍为已下架）</div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;padding:4px 9px;border:1.5px solid #BCE3D8;background:var(--primary-soft);border-radius:8px;color:var(--primary-dark);font-weight:700"><span style="width:13px;height:13px;border:4px solid var(--primary);border-radius:50%"></span>撤销处罚并恢复为“已下架”</div>
+              </div>
+              <div class="alert info" style="margin-top:8px"><svg class="i"><use href="#i-info"></use></svg><span>撤销后恢复为“已下架”，不自动发布；操作写入日志，24 小时内可撤回。</span></div>
+              <div class="action-row">
+                <button class="btn btn-ghost">维持原判</button>
+                <button class="btn btn-primary">撤销并恢复</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

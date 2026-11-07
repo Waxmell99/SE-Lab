@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾物集 · 移动端 UI 初稿</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+
+<!-- ================= 图标 sprite ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4Z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4Z"/><path d="M12 9v5M12 17.2v.1"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 7.6 7 9 4-1.4 7-4.4 7-9V6Z"/><path d="m9 11.5 2 2 4-4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h4l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2Z"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v5l-4 2v-7Z"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7Z"/><path d="M10 20h4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.5M12 16.7v.1"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.1"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.7l6.2-.9Z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16Z"/><path d="m14 5 4 4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h12l-2 4 2 4H5"/></symbol>
+<symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4Z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 8h6M8 12h8M9.5 16h5M12 8v8"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+</defs></svg>
+
+<div class="gallery">
+
+  <!-- ============ 1. 登录 / 注册 ============ -->
+  <section class="phone" id="s1-login">
+    <div class="login-hero">
+      <div class="statusbar light">
+        <span>9:41</span>
+        <div class="sb-right">
+          <span class="sb-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>
+          <span class="sb-5g">5G</span>
+          <span class="battery"><i></i></span>
+        </div>
+      </div>
+      <div class="brand-row">
+        <div class="logo">拾</div>
+        <div>
+          <div class="brand-name">拾物集</div>
+          <div class="brand-sub">校园二手 · 让闲置继续流动</div>
+        </div>
+      </div>
+      <div class="hero-points">
+        <span><svg class="i"><use href="#i-shield"></use></svg>校内认证</span>
+        <span><svg class="i"><use href="#i-pin"></use></svg>当面交易</span>
+        <span><svg class="i"><use href="#i-clock"></use></svg>全程留痕</span>
+      </div>
+    </div>
+
+    <div class="login-card">
+      <div class="login-tabs">
+        <div class="active">验证码登录</div>
+        <div>密码登录</div>
+      </div>
+      <div class="field" style="margin-top:18px">
+        <label>手机号</label>
+        <div class="input">
+          <svg class="i" style="color:var(--muted)"><use href="#i-phone"></use></svg>
+          <span style="color:var(--muted);font-size:12px">+86</span>
+          <input value="138 0013 8000">
+        </div>
+      </div>
+      <div class="field">
+        <label>短信验证码</label>
+        <div class="input">
+          <svg class="i" style="color:var(--muted)"><use href="#i-sms"></use></svg>
+          <input value="••••" style="letter-spacing:5px">
+          <span style="font-size:12px;color:var(--primary);font-weight:700">获取验证码</span>
+        </div>
+      </div>
+      <button class="btn btn-primary">登录 / 注册</button>
+      <div class="forgot">忘记密码？</div>
+      <div class="hint" style="text-align:center;margin-top:12px">
+        未注册手机号将自动创建账号<br>
+        登录即代表同意 <b style="color:var(--primary)">《用户协议》</b> 与 <b style="color:var(--primary)">《隐私政策》</b>
+      </div>
+    </div>
+
+    <div class="login-perks" style="display:flex;gap:10px;padding:18px 16px 0">
+      <div class="card" style="flex:1;padding:12px 10px;text-align:center">
+        <svg class="i" style="margin:0 auto;color:var(--primary)"><use href="#i-lock"></use></svg>
+        <div style="font-size:11px;font-weight:700;margin-top:6px">实名认证</div>
+        <div style="font-size:9px;color:var(--muted);margin-top:2px">仅限在校师生</div>
+      </div>
+      <div class="card" style="flex:1;padding:12px 10px;text-align:center">
+        <svg class="i" style="margin:0 auto;color:var(--primary)"><use href="#i-pin"></use></svg>
+        <div style="font-size:11px;font-weight:700;margin-top:6px">校内面交</div>
+        <div style="font-size:9px;color:var(--muted);margin-top:2px">当面验货更放心</div>
+      </div>
+      <div class="card" style="flex:1;padding:12px 10px;text-align:center">
+        <svg class="i" style="margin:0 auto;color:var(--primary)"><use href="#i-shield"></use></svg>
+        <div style="font-size:11px;font-weight:700;margin-top:6px">平台留痕</div>
+        <div style="font-size:9px;color:var(--muted);margin-top:2px">纠纷可申诉</div>
+      </div>
+    </div>
+
+    <div style="margin-top:auto;text-align:center;font-size:9.5px;color:var(--muted-2);padding:0 0 18px">
+      拾物集 · 校园二手交易平台　v1.0.0
+    </div>
+  </section>
+
+  <!-- ============ 2. 首页检索 ============ -->
+  <section class="phone" id="s2-home">
+    <div class="home-head">
+      <div class="statusbar light">
+        <span>9:41</span>
+        <div class="sb-right">
+          <span class="sb-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>
+          <span class="sb-5g">5G</span>
+          <span class="battery"><i></i></span>
+        </div>
+      </div>
+      <div class="appbar">
+        <div>
+          <div style="font-size:16px;font-weight:900;letter-spacing:.5px">拾物集</div>
+          <div class="location"><svg class="i"><use href="#i-pin"></use></svg>东校区 · 3km 内</div>
+        </div>
+        <div class="spacer"></div>
+        <div class="icon-btn" style="background:rgba(255,255,255,.14);color:#fff;position:relative">
+          <svg class="i"><use href="#i-bell"></use></svg>
+          <span style="position:absolute;right:7px;top:7px;width:6px;height:6px;border-radius:50%;background:#F59E0B;border:1.5px solid #0E7C66"></span>
+        </div>
+      </div>
+      <div class="search">
+        <svg class="i"><use href="#i-search"></use></svg>
+        <span>搜耳机 / 教材 / 自行车…</span>
+        <span class="go">搜索</span>
+      </div>
+      <div class="chips">
+        <span class="chip active">全部</span>
+        <span class="chip">数码</span>
+        <span class="chip">教材</span>
+        <span class="chip">生活</span>
+        <span class="chip">运动</span>
+        <span class="chip">乐器</span>
+      </div>
+    </div>
+
+    <div class="filterbar">
+      <span class="item active">综合 <svg class="i"><use href="#i-down"></use></svg></span>
+      <span class="item">最新发布</span>
+      <span class="item">价格 <svg class="i"><use href="#i-sort"></use></svg></span>
+      <span class="item" style="margin-left:auto">筛选 <svg class="i"><use href="#i-filter"></use></svg></span>
+    </div>
+
+    <div class="scroll" style="flex:1">
+      <div class="notice">
+        <svg class="i"><use href="#i-shield"></use></svg>
+        <span>平台提醒：请在站内完成预约，勿私下转账或提前付款</span>
+      </div>
+      <div class="section-head">
+        <h3>附近在售</h3>
+        <span>共 128 件 · 按距离推荐</span>
+      </div>
+      <div class="grid">
+        <div class="product">
+          <div class="thumb bg-1">🎧<span class="count">1/3</span></div>
+          <div class="body">
+            <div class="name">索尼 WH-1000XM4 头戴式降噪耳机</div>
+            <div class="price"><small>¥</small>899</div>
+            <div class="meta"><span>九成新</span><span>图书馆 · 0.4km</span></div>
+          </div>
+        </div>
+        <div class="product">
+          <div class="thumb bg-2">📚<span class="count">1/2</span></div>
+          <div class="body">
+            <div class="name">高数教材 同济第七版 上下册</div>
+            <div class="price"><small>¥</small>15</div>
+            <div class="meta"><span>八成新</span><span>东区宿舍 · 0.8km</span></div>
+          </div>
+        </div>
+        <div class="product">
+          <div class="thumb bg-5">🚲<span class="count">1/4</span></div>
+          <div class="body">
+            <div class="name">捷安特山地车 27 速 带锁</div>
+            <div class="price"><small>¥</small>680</div>
+            <div class="meta"><span>九成新</span><span>北门车棚 · 1.2km</span></div>
+          </div>
+        </div>
+        <div class="product">
+          <div class="thumb bg-3">💡<span class="count">1/2</span></div>
+          <div class="body">
+            <div class="name">小米台灯 Pro 护眼版 可调色温</div>
+            <div class="price"><small>¥</small>59</div>
+            <div class="meta"><span>几乎全新</span><span>西区宿舍 · 1.5km</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:10px;color:var(--muted-2);padding:0 0 16px">上拉加载更多</div>
+    </div>
+
+    <div class="tabbar">
+      <div class="tab active"><svg class="i"><use href="#i-home"></use></svg>首页</div>
+      <div class="tab"><svg class="i"><use href="#i-grid"></use></svg>分类</div>
+      <div class="tab"><div class="tab-fab"><svg class="i"><use href="#i-plus"></use></svg></div></div>
+      <div class="tab"><svg class="i"><use href="#i-message"></use></svg>消息</div>
+      <div class="tab"><svg class="i"><use href="#i-user"></use></svg>我的</div>
+    </div>
+  </section>
+
+  <!-- ============ 3. 商品详情 ============ -->
+  <section class="phone" id="s3-detail">
+    <div class="statusbar light" style="background:#0B5F4F;position:absolute;left:0;right:0;top:0;z-index:5">
+      <span>9:41</span>
+      <div class="sb-right">
+        <span class="sb-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>
+        <span class="sb-5g">5G</span>
+        <span class="battery"><i></i></span>
+      </div>
+    </div>
+    <div class="scroll" style="padding-bottom:82px">
+      <div class="detail-hero">
+        <div class="detail-img bg-1" style="height:312px;padding-top:44px">🎧</div>
+        <div class="appbar" style="top:44px">
+          <div class="icon-btn"><svg class="i"><use href="#i-back"></use></svg></div>
+          <div class="spacer"></div>
+          <div class="icon-btn"><svg class="i"><use href="#i-share"></use></svg></div>
+          <div class="icon-btn"><svg class="i"><use href="#i-more"></use></svg></div>
+        </div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-title">索尼 WH-1000XM4 头戴式降噪耳机</div>
+        <div class="detail-price"><small>¥</small>899 <span style="font-size:11px;color:var(--muted);font-weight:500;text-decoration:line-through">原价 ¥2,399</span></div>
+        <div class="tag-row">
+          <span class="tag" style="background:var(--primary-soft);color:var(--primary)">九成新</span>
+          <span class="tag">数码 › 耳机</span>
+          <span class="tag">东校区</span>
+          <span class="tag">支持当面验货</span>
+        </div>
+
+        <div class="seller">
+          <div class="avatar">林</div>
+          <div class="who">
+            <b>林同学</b>
+            <div><svg class="i" style="display:inline;width:11px;height:11px;vertical-align:-2px;color:#F59E0B"><use href="#i-star"></use></svg> 信用 4.9 · 已成交 23 笔 · 校内认证</div>
+          </div>
+          <div class="phone-hide">手机号预约后可见</div>
+        </div>
+
+        <div class="block">
+          <h4>商品描述</h4>
+          <p>2024 年 3 月购入，自用一年，功能完好，降噪和续航正常。耳罩无脱皮，配件齐全（收纳盒、音频线、充电线）。因换了新款故出，可当面试听验货。</p>
+        </div>
+
+        <div class="block">
+          <h4>交易方式</h4>
+          <p style="display:flex;align-items:center;gap:6px"><svg class="i" style="width:14px;height:14px;color:var(--muted)"><use href="#i-pin"></use></svg>东校区 · 图书馆南门 / 宿舍楼下，时间可协商</p>
+        </div>
+
+        <div class="safety">
+          <svg class="i"><use href="#i-alert"></use></svg>
+          <span>请勿脱离平台交易。预约成功后双方手机号才会互相展示；如遇引导私下转账，请立即举报。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="fav"><svg class="i"><use href="#i-heart"></use></svg>收藏</div>
+      <button class="btn btn-ghost" style="flex:.82">联系卖家</button>
+      <button class="btn btn-primary" style="flex:1.3">立即预约</button>
+    </div>
+  </section>
+
+  <!-- ============ 4. 发布商品 ============ -->
+  <section class="phone" id="s4-publish">
+    <div class="statusbar">
+      <span>9:41</span>
+      <div class="sb-right">
+        <span class="sb-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>
+        <span class="sb-5g">5G</span>
+        <span class="battery"><i></i></span>
+      </div>
+    </div>
+    <div class="appbar publish-head">
+      <div class="icon-btn" style="background:#F3F4F6"><svg class="i"><use href="#i-back"></use></svg></div>
+      <div class="title" style="font-size:16px">发布商品</div>
+      <div class="spacer"></div>
+      <span style="font-size:12px;color:var(--muted)">草稿箱</span>
+    </div>
+
+    <div class="scroll compact-form" style="padding:14px 16px 84px">
+      <div class="field" style="margin-top:0">
+        <label>商品图片 <span style="color:var(--muted-2)">（最多 6 张，第一张为封面）</span></label>
+        <div class="upload-grid">
+          <div class="upload pic">🎧<span class="del"><svg class="i"><use href="#i-close"></use></svg></span></div>
+          <div class="upload pic" style="background:linear-gradient(135deg,#FFF4E0,#FFE4B8)">🎧</div>
+          <div class="upload add"><svg class="i"><use href="#i-camera"></use></svg>添加图片</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>商品标题</label>
+        <div class="input"><input value="索尼 WH-1000XM4 头戴式降噪耳机"></div>
+      </div>
+
+      <div class="field">
+        <label>商品描述</label>
+        <div class="input textarea"><textarea>2024 年 3 月购入，功能完好，配件齐全。</textarea></div>
+      </div>
+
+      <div class="field">
+        <label>分类</label>
+        <div class="input select-row">
+          <span class="v">数码 › 耳机 / 音响 <svg class="i"><use href="#i-right"></use></svg></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>成色</label>
+        <div class="seg">
+          <span class="opt">全新</span>
+          <span class="opt">几乎全新</span>
+          <span class="opt on">九成新</span>
+          <span class="opt">八成新</span>
+          <span class="opt">有使用痕迹</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px">
+        <div class="field" style="flex:1">
+          <label>出售价</label>
+          <div class="input"><span style="color:#E4572E;font-weight:800">¥</span><input value="899"></div>
+        </div>
+        <div class="field" style="flex:1">
+          <label>原价 <span style="color:var(--muted-2)">（选填）</span></label>
+          <div class="input"><span style="color:var(--muted-2)">¥</span><input value="2399" style="color:var(--muted)"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>交易地点</label>
+        <div class="input select-row">
+          <span class="v"><svg class="i" style="color:var(--primary)"><use href="#i-pin"></use></svg>东校区 · 图书馆南门 <svg class="i"><use href="#i-right"></use></svg></span>
+        </div>
+      </div>
+
+      <div class="hint" style="margin-top:12px">
+        提交后进入人工审核，通常 24 小时内完成；审核通过前不会展示给其他用户。<br>
+        手机号仅在预约成功后向对方展示，请勿在描述中填写。
+      </div>
+    </div>
+
+    <div class="publish-foot">
+      <button class="btn btn-ghost">存草稿</button>
+      <button class="btn btn-primary">提交审核</button>
+    </div>
+  </section>
+
+  <!-- ============ 5. 我的预约（买家） ============ -->
+  <section class="phone" id="s5-myres">
+    <div class="statusbar" style="background:#fff">
+      <span>9:41</span>
+      <div class="sb-right">
+        <span class="sb-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>
+        <span class="sb-5g">5G</span>
+        <span class="battery"><i></i></span>
+      </div>
+    </div>
+    <div class="appbar" style="background:#fff;border-bottom:1px solid var(--line)">
+      <div class="icon-btn" style="background:#F3F4F6"><svg class="i"><use href="#i-back"></use></svg></div>
+      <div class="title" style="font-size:16px">我的预约</div>
+      <div class="spacer"></div>
+      <div class="icon-btn" style="background:#F3F4F6"><svg class="i"><use href="#i-help"></use></svg></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-item active">进行中 <span style="font-size:10px;background:var(--primary-soft);color:var(--primary);padding:1px 5px;border-radius:6px">2</span></div>
+      <div class="tab-item">待确认</div>
+      <div class="tab-item">已完成</div>
+      <div class="tab-item">已取消</div>
+    </div>
+
+    <div class="scroll" style="flex:1">
+      <div class="banner-warn" style="margin-top:10px">
+        <svg class="i"><use href="#i-info"></use></svg>
+        <span>预约后请在 72 小时内与卖家当面交易，超时系统将自动取消；爽约会影响你的信用分。</span>
+      </div>
+
+      <div class="res-list">
+        <div class="res-card">
+          <div class="res-top">
+            <div class="res-thumb">🎧</div>
+            <div class="info">
+              <b>索尼 WH-1000XM4 降噪耳机</b>
+              <span>卖家 林同学 · ¥899</span>
+            </div>
+            <span class="badge st-reserved"><span class="dot"></span>等卖家给货</span>
+          </div>
+          <div class="res-meta">
+            <svg class="i"><use href="#i-clock"></use></svg>今天 18:30
+            <span style="color:var(--line)">|</span>
+            <svg class="i"><use href="#i-pin"></use></svg>图书馆南门
+            <span class="countdown" style="margin-left:auto">剩余 46 小时</span>
+          </div>
+          <div class="res-actions">
+            <button class="btn btn-ghost btn-sm">联系卖家</button>
+            <button class="btn btn-ghost btn-sm" style="color:var(--muted)">取消预约</button>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <div class="res-top">
+            <div class="res-thumb bg-2">📚</div>
+            <div class="info">
+              <b>高数教材 同济第七版 上下册</b>
+              <span>卖家 陈同学 · ¥15</span>
+            </div>
+            <span class="badge st-reserved" style="background:var(--primary-soft);color:var(--primary)"><span class="dot"></span>等买家确认</span>
+          </div>
+          <div class="res-meta">
+            <svg class="i"><use href="#i-check-circle"></use></svg>卖家已给货，请当面验货后确认
+            <span class="countdown" style="margin-left:auto;background:var(--warn-soft);color:var(--warn)">剩余 69 小时</span>
+          </div>
+          <div class="res-actions">
+            <button class="btn btn-ghost btn-sm">联系卖家</button>
+            <button class="btn btn-primary btn-sm">确认收货</button>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <div class="res-top">
+            <div class="res-thumb bg-3">💡</div>
+            <div class="info">
+              <b>小米台灯 Pro 护眼版</b>
+              <span>卖家 周同学 · 成交价 ¥59</span>
+            </div>
+            <span class="badge st-completed"><span class="dot"></span>已完成</span>
+          </div>
+          <div class="res-meta">
+            <svg class="i"><use href="#i-calendar"></use></svg>2026-10-28 完成
+            <span style="color:var(--line)">|</span>
+            <span>交易顺利</span>
+            <span style="margin-left:auto;color:var(--primary);font-weight:700">去评价 ›</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:10px;color:var(--muted-2);padding-bottom:16px">没有更多了</div>
+    </div>
+  </section>
+
+  <!-- ============ 6. 卖家预约管理 ============ -->
+  <section class="phone" id="s6-seller">
+    <div class="statusbar" style="background:#fff">
+      <span>9:41</span>
+      <div class="sb-right">
+        <span class="sb-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>
+        <span class="sb-5g">5G</span>
+        <span class="battery"><i></i></span>
+      </div>
+    </div>
+    <div class="appbar" style="background:#fff;border-bottom:1px solid var(--line)">
+      <div class="icon-btn" style="background:#F3F4F6"><svg class="i"><use href="#i-back"></use></svg></div>
+      <div>
+        <div class="title" style="font-size:16px">卖家中心 · 预约管理</div>
+        <div class="sub">及时处理，别让买家等太久</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="icon-btn" style="background:#F3F4F6"><svg class="i"><use href="#i-message"></use></svg></div>
+    </div>
+
+    <div class="card" style="margin:8px 16px 0;padding:14px 10px;display:flex">
+      <div style="flex:1;text-align:center">
+        <div style="font-size:20px;font-weight:900;color:var(--warn)">3</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px">待我处理</div>
+      </div>
+      <div style="width:1px;background:var(--line)"></div>
+      <div style="flex:1;text-align:center">
+        <div style="font-size:20px;font-weight:900;color:var(--primary)">2</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px">进行中</div>
+      </div>
+      <div style="width:1px;background:var(--line)"></div>
+      <div style="flex:1;text-align:center">
+        <div style="font-size:20px;font-weight:900">12</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px">本月成交</div>
+      </div>
+      <div style="width:1px;background:var(--line)"></div>
+      <div style="flex:1;text-align:center">
+        <div style="font-size:20px;font-weight:900">4.9</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px">信用分</div>
+      </div>
+    </div>
+
+    <div class="banner-warn">
+      <svg class="i"><use href="#i-alert"></use></svg>
+      <span>买家预约后 72 小时内未“同意并给货”，预约将自动取消，并计入卖家履约记录。</span>
+    </div>
+
+    <div class="tabs" style="margin-top:8px">
+      <div class="tab-item active">待我处理 <span style="font-size:10px;background:var(--warn-soft);color:var(--warn);padding:1px 5px;border-radius:6px">3</span></div>
+      <div class="tab-item">进行中</div>
+      <div class="tab-item">已完成</div>
+    </div>
+
+    <div class="scroll" style="flex:1">
+      <div class="seller-res">
+        <div class="seller-card">
+          <div class="seller-top">
+            <div class="avatar bg-2">王</div>
+            <div class="who">
+              <b>王同学</b>
+              <div>信用 4.8 · 买家 · 10 分钟前</div>
+            </div>
+            <span class="badge st-pending">等待处理</span>
+          </div>
+          <div class="goods-line">
+            <div class="gthumb">🎧</div>
+            <div style="flex:1">
+              <div class="gname">索尼 WH-1000XM4 降噪耳机</div>
+              <div class="gprice">¥899 · 九成新</div>
+            </div>
+            <span class="countdown" style="background:var(--warn-soft);color:var(--warn)">剩余 62h</span>
+          </div>
+          <div class="message">“今晚 7 点图书馆南门可以吗？想先试听一下降噪效果。”</div>
+          <div class="seller-actions">
+            <button class="btn btn-ghost">拒绝</button>
+            <button class="btn btn-primary">同意并给货</button>
+          </div>
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-top">
+            <div class="avatar bg-5">李</div>
+            <div class="who">
+              <b>李同学</b>
+              <div>信用 5.0 · 买家 · 2 小时前</div>
+            </div>
+            <span class="badge st-pending">等待处理</span>
+          </div>
+          <div class="goods-line">
+            <div class="gthumb" style="background:linear-gradient(135deg,#EAF0FF,#D6E2FF)">📚</div>
+            <div style="flex:1">
+              <div class="gname">高数教材 同济第七版 上下册</div>
+              <div class="gprice">¥15 · 八成新</div>
+            </div>
+            <span class="countdown" style="background:var(--warn-soft);color:var(--warn)">剩余 58h</span>
+          </div>
+          <div class="message">“明天中午下课在二教门口交易方便吗？”</div>
+          <div class="seller-actions">
+            <button class="btn btn-ghost">拒绝</button>
+            <button class="btn btn-primary">同意并给货</button>
+          </div>
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-top">
+            <div class="avatar bg-4">赵</div>
+            <div class="who">
+              <b>赵同学</b>
+              <div>信用 4.7 · 买家 · 昨天</div>
+            </div>
+            <span class="badge st-reserved" style="background:var(--primary-soft);color:var(--primary)">等买家确认</span>
+          </div>
+          <div class="goods-line">
+            <div class="gthumb" style="background:linear-gradient(135deg,#F3ECFF,#E2D6FF)">💡</div>
+            <div style="flex:1">
+              <div class="gname">小米台灯 Pro 护眼版</div>
+              <div class="gprice">¥59 · 几乎全新</div>
+            </div>
+            <span class="countdown">已给货 3h</span>
+          </div>
+          <div class="seller-actions">
+            <button class="btn btn-ghost">联系买家</button>
+            <button class="btn btn-soft">提醒确认</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12. 消息中心 ============ -->
+  <section class="phone" id="s12-msg">
+    <div class="statusbar" style="background:#fff">
+      <span>9:41</span>
+      <div class="sb-right">
+        <span class="sb-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>
+        <span class="sb-5g">5G</span>
+        <span class="battery"><i></i></span>
+      </div>
+    </div>
+    <div class="appbar" style="background:#fff;border-bottom:1px solid var(--line)">
+      <div class="title" style="font-size:17px">消息</div>
+      <div class="spacer"></div>
+      <div class="icon-btn" style="background:#F3F4F6"><svg class="i"><use href="#i-check-circle"></use></svg></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-item active">全部 <span style="font-size:10px;background:var(--danger-soft);color:var(--danger);padding:1px 5px;border-radius:6px">2</span></div>
+      <div class="tab-item">预约</div>
+      <div class="tab-item">系统</div>
+      <div class="tab-item">审核</div>
+    </div>
+
+    <div class="scroll" style="flex:1">
+      <div class="msg-list">
+        <div class="msg-item unread">
+          <div class="msg-icon green"><svg class="i"><use href="#i-check-circle"></use></svg></div>
+          <div class="msg-body">
+            <div class="msg-title">预约成功通知</div>
+            <div class="msg-desc">你已成功预约「索尼 WH-1000XM4 降噪耳机」，请与卖家林同学在 72 小时内当面交易。</div>
+            <div class="msg-time">今天 10:32</div>
+            <span class="msg-cta">查看预约 <svg class="i"><use href="#i-right"></use></svg></span>
+          </div>
+        </div>
+
+        <div class="msg-item unread">
+          <div class="msg-icon blue"><svg class="i"><use href="#i-box"></use></svg></div>
+          <div class="msg-body">
+            <div class="msg-title">卖家已确认给货</div>
+            <div class="msg-desc">林同学已确认给货，请在 72 小时内当面验货，确认无误后点击“确认收货”。</div>
+            <div class="msg-time">今天 09:15</div>
+            <span class="msg-cta">去确认 <svg class="i"><use href="#i-right"></use></svg></span>
+          </div>
+        </div>
+
+        <div class="msg-item">
+          <div class="msg-icon green"><svg class="i"><use href="#i-shield"></use></svg></div>
+          <div class="msg-body">
+            <div class="msg-title">商品审核通过</div>
+            <div class="msg-desc">你发布的「高数教材 同济第七版 上下册」已通过审核，现已公开展示。</div>
+            <div class="msg-time">昨天 18:20</div>
+          </div>
+        </div>
+
+        <div class="msg-item">
+          <div class="msg-icon red"><svg class="i"><use href="#i-alert"></use></svg></div>
+          <div class="msg-body">
+            <div class="msg-title">违规处理通知</div>
+            <div class="msg-desc">你的商品「雅马哈 F310 民谣吉他」因“疑似假货”被判违规并下架，在途预约已终止。</div>
+            <div class="msg-time">昨天 15:04</div>
+            <span class="msg-cta">查看详情与申诉 <svg class="i"><use href="#i-right"></use></svg></span>
+          </div>
+        </div>
+
+        <div class="msg-item">
+          <div class="msg-icon gray"><svg class="i"><use href="#i-info"></use></svg></div>
+          <div class="msg-body">
+            <div class="msg-title">平台维护通知</div>
+            <div class="msg-desc">系统将于 11 月 10 日 02:00–04:00 进行例行维护，期间暂停发布与预约。</div>
+            <div class="msg-time">11-05 09:00</div>
+          </div>
+        </div>
+
+        <div class="msg-item">
+          <div class="msg-icon amber"><svg class="i"><use href="#i-star"></use></svg></div>
+          <div class="msg-body">
+            <div class="msg-title">交易完成</div>
+            <div class="msg-desc">你与周同学的小米台灯 Pro 交易已完成，成交价 ¥59，别忘了给对方评价。</div>
+            <div class="msg-time">2026-10-28</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:10px;color:var(--muted-2);padding:14px 0 16px">仅保留最近 90 天消息</div>
+    </div>
+
+    <div class="tabbar">
+      <div class="tab"><svg class="i"><use href="#i-home"></use></svg>首页</div>
+      <div class="tab"><svg class="i"><use href="#i-grid"></use></svg>分类</div>
+      <div class="tab"><div class="tab-fab"><svg class="i"><use href="#i-plus"></use></svg></div></div>
+      <div class="tab active"><svg class="i"><use href="#i-message"></use></svg>消息</div>
+      <div class="tab"><svg class="i"><use href="#i-user"></use></svg>我的</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
