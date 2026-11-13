@@ -72,7 +72,7 @@
         </div>
       </div>
       <div class="hero-points">
-        <span><svg class="i"><use href="#i-shield"></use></svg>校内认证</span>
+        <span><svg class="i"><use href="#i-phone"></use></svg>手机号注册</span>
         <span><svg class="i"><use href="#i-pin"></use></svg>当面交易</span>
         <span><svg class="i"><use href="#i-clock"></use></svg>全程留痕</span>
       </div>
@@ -80,8 +80,8 @@
 
     <div class="login-card">
       <div class="login-tabs">
-        <div class="active">验证码登录</div>
-        <div>密码登录</div>
+        <div class="active">密码登录</div>
+        <div>注册账号</div>
       </div>
       <div class="field" style="margin-top:18px">
         <label>手机号</label>
@@ -92,26 +92,29 @@
         </div>
       </div>
       <div class="field">
-        <label>短信验证码</label>
+        <label>密码</label>
         <div class="input">
-          <svg class="i" style="color:var(--muted)"><use href="#i-sms"></use></svg>
-          <input value="••••" style="letter-spacing:5px">
-          <span style="font-size:12px;color:var(--primary);font-weight:700">获取验证码</span>
+          <svg class="i" style="color:var(--muted)"><use href="#i-lock"></use></svg>
+          <input type="password" value="••••••••">
+          <svg class="i" style="color:var(--muted-2)"><use href="#i-eye"></use></svg>
         </div>
       </div>
-      <button class="btn btn-primary">登录 / 注册</button>
-      <div class="forgot">忘记密码？</div>
+      <button class="btn btn-primary">登录</button>
+      <div class="login-links">
+        <span>忘记密码？</span>
+        <span>还没有账号？<b>立即注册</b></span>
+      </div>
       <div class="hint" style="text-align:center;margin-top:12px">
-        未注册手机号将自动创建账号<br>
+        注册仅需手机号、昵称和密码<br>
         登录即代表同意 <b style="color:var(--primary)">《用户协议》</b> 与 <b style="color:var(--primary)">《隐私政策》</b>
       </div>
     </div>
 
     <div class="login-perks" style="display:flex;gap:10px;padding:18px 16px 0">
       <div class="card" style="flex:1;padding:12px 10px;text-align:center">
-        <svg class="i" style="margin:0 auto;color:var(--primary)"><use href="#i-lock"></use></svg>
-        <div style="font-size:11px;font-weight:700;margin-top:6px">实名认证</div>
-        <div style="font-size:9px;color:var(--muted);margin-top:2px">仅限在校师生</div>
+        <svg class="i" style="margin:0 auto;color:var(--primary)"><use href="#i-phone"></use></svg>
+        <div style="font-size:11px;font-weight:700;margin-top:6px">手机号注册</div>
+        <div style="font-size:9px;color:var(--muted);margin-top:2px">注册即成为买家</div>
       </div>
       <div class="card" style="flex:1;padding:12px 10px;text-align:center">
         <svg class="i" style="margin:0 auto;color:var(--primary)"><use href="#i-pin"></use></svg>
@@ -376,6 +379,97 @@
     <div class="publish-foot">
       <button class="btn btn-ghost">存草稿</button>
       <button class="btn btn-primary">提交审核</button>
+    </div>
+  </section>
+
+  <!-- ============ 13. 商品编辑与改价 ============ -->
+  <section class="phone" id="s13-edit">
+    <div class="statusbar" style="background:#fff">
+      <span>9:41</span>
+      <div class="sb-right">
+        <span class="sb-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>
+        <span class="sb-5g">5G</span>
+        <span class="battery"><i></i></span>
+      </div>
+    </div>
+    <div class="appbar" style="background:#fff;border-bottom:1px solid var(--line)">
+      <div class="icon-btn" style="background:#F3F4F6"><svg class="i"><use href="#i-back"></use></svg></div>
+      <div class="title" style="font-size:16px">编辑商品</div>
+      <div class="spacer"></div>
+      <span style="font-size:12px;color:var(--primary);font-weight:800">保存</span>
+    </div>
+
+    <div class="scroll compact-form edit-form" style="padding:14px 16px 84px">
+      <div class="notice" style="margin:0 0 4px">
+        <svg class="i"><use href="#i-check-circle"></use></svg>
+        <span>商品当前为“已发布”，未被预约，可修改内容和价格。<br>已预约期间不可改价、改描述；需先取消或由卖家拒绝。</span>
+      </div>
+
+      <div class="field">
+        <label>商品图片 <span style="color:var(--muted-2)">（第一张为封面，最多 6 张）</span></label>
+        <div class="upload-grid">
+          <div class="upload pic">🎧<span class="del"><svg class="i"><use href="#i-close"></use></svg></span></div>
+          <div class="upload pic" style="background:linear-gradient(135deg,#FFF4E0,#FFE4B8)">🎧</div>
+          <div class="upload add"><svg class="i"><use href="#i-camera"></use></svg>添加图片</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>商品标题</label>
+        <div class="input"><input value="索尼 WH-1000XM4 头戴式降噪耳机"></div>
+      </div>
+
+      <div class="field">
+        <label>商品描述</label>
+        <div class="input textarea"><textarea>2024 年 3 月购入，功能完好，配件齐全。</textarea></div>
+      </div>
+
+      <div class="field">
+        <label>分类</label>
+        <div class="input select-row">
+          <span class="v">数码 › 耳机 / 音响 <svg class="i"><use href="#i-right"></use></svg></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>成色</label>
+        <div class="seg">
+          <span class="opt">全新</span>
+          <span class="opt">几乎全新</span>
+          <span class="opt on">九成新</span>
+          <span class="opt">八成新</span>
+          <span class="opt">有使用痕迹</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>价格修改 <span style="color:var(--muted-2)">（改价会写入日志）</span></label>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="input" style="flex:1;background:#F9FAFB">
+            <span style="color:var(--muted);font-size:11px">改前</span>
+            <input value="¥ 899" disabled style="color:var(--muted);text-decoration:line-through">
+          </div>
+          <svg class="i" style="width:16px;height:16px;color:var(--muted-2)"><use href="#i-arrow-right"></use></svg>
+          <div class="input" style="flex:1">
+            <span style="color:#E4572E;font-weight:800">¥</span>
+            <input value="799">
+          </div>
+        </div>
+        <div class="hint" style="margin-top:6px">保存后记录“改前 ¥899 → 改后 ¥799”，并写入操作日志。</div>
+      </div>
+
+      <div class="field">
+        <label>交易地点</label>
+        <div class="input select-row">
+          <span class="v"><svg class="i" style="color:var(--primary)"><use href="#i-pin"></use></svg>东校区 · 图书馆南门 <svg class="i"><use href="#i-right"></use></svg></span>
+        </div>
+      </div>
+
+      </div>
+
+    <div class="publish-foot">
+      <button class="btn btn-ghost">取消</button>
+      <button class="btn btn-primary">保存修改</button>
     </div>
   </section>
 

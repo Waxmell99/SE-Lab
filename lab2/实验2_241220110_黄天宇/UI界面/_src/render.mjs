@@ -15,6 +15,7 @@ const mobile = [
   ['s2-home', '界面2_首页检索.png'],
   ['s3-detail', '界面3_商品详情.png'],
   ['s4-publish', '界面4_发布商品.png'],
+  ['s13-edit', '界面13_商品编辑与改价.png'],
   ['s5-myres', '界面5_我的预约.png'],
   ['s6-seller', '界面6_卖家预约管理.png'],
   ['s12-msg', '界面12_消息中心.png'],
@@ -46,7 +47,7 @@ async function shoot(file, width, height, items) {
   await page.close();
 }
 
-await shoot('mobile.html', 3100, 960, mobile);
+await shoot('mobile.html', 3500, 960, mobile);
 await shoot('admin.html', 1540, 4800, admin);
 
 await browser.close();

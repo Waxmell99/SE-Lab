@@ -139,6 +139,9 @@ svg { display: block; }
 .compact-form .field { margin-top: 10px; }
 .compact-form .input { height: 46px; }
 .compact-form .textarea textarea { height: 50px; }
+.edit-form .field { margin-top: 8px; }
+.edit-form .upload { height: 76px; }
+.edit-form .textarea textarea { height: 42px; }
 .hint { font-size: 11px; color: var(--muted); line-height: 1.5; }
 .hint.warn { color: var(--warn); }
 
@@ -224,6 +227,11 @@ svg { display: block; }
 }
 .login-card .btn { margin-top: 20px; }
 .forgot { text-align: right; font-size: 11px; color: var(--primary); margin-top: 10px; }
+.login-links {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 10px; font-size: 11px; color: var(--muted);
+}
+.login-links b { color: var(--primary); font-weight: 800; }
 .login-foot { text-align: center; font-size: 11px; color: var(--muted); margin-top: 16px; }
 .login-foot b { color: var(--primary); font-weight: 700; }
 
