@@ -5,3 +5,10 @@
 /lab2/实验2_241220110_黄天宇/实验报告_初稿.md
 /lab2/实验2_241220110_黄天宇/设计说明_模块划分.md
 /lab2/实验2_241220110_黄天宇.zip
+/lab3/code/build/
+/lab3/code/backups/
+/lab3/code/*.db
+/lab3/code/*.db-*
+/lab3/code/imgui.ini
+/lab3/实验3_241220110_黄天宇.zip
+/.vscode

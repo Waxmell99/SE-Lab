@@ -1,0 +1,70 @@
+@startuml
+' ============================================================
+' 二手交易系统 - UML 组件图
+' 实验二 AI 初稿（待人工修改）
+' ============================================================
+skinparam defaultFontName "Noto Sans CJK SC"
+skinparam dpi 150
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam componentFontSize 13
+skinparam arrowFontSize 11
+skinparam linetype polyline
+
+package "客户端层" as ClientLayer {
+  [买家 / 卖家端\nWeb · App] as Client
+  [管理员后台\nWeb] as AdminUI
+}
+
+package "应用服务层" as AppLayer {
+  [用户与权限服务\n注册 · 登录 · 越权拦截] as UserPerm
+  [商品服务\n发布 · 修改 · 上下架 · 状态机] as GoodsComp
+  [分类服务\n两级分类维护] as CategoryComp
+  [检索服务\n筛选 · 排序 · 分页] as SearchComp
+  [预约交易服务\n预约 · 取消 · 给货 · 收货] as ReservationComp
+  [审核与举报服务\n商品审核 · 举报处理 · 判违规] as AuditComp
+  [处罚与申诉服务\n警告 · 封号 · 申诉 · 撤回] as PenaltyComp
+  [日志与统计服务\n操作日志 · 安全日志 · 报表] as LogComp
+  [通知与定时任务服务\n站内消息 · 超时补偿] as NotifyComp
+  [备份服务\n全量 · 增量 · 恢复] as BackupComp
+}
+
+package "数据与基础设施层" as DataLayer {
+  database "关系数据库\nMySQL" as DB
+  [对象存储\n商品图片] as OSS
+  [备份存储\n30 天保留] as BackupStore
+}
+
+[短信网关\n（仅找回密码，可模拟）] as SMS
+
+' ---------- 客户端调用 ----------
+Client --> UserPerm : 注册 / 登录 / 找回密码
+Client --> SearchComp : 浏览 / 筛选
+Client --> GoodsComp : 发布 / 修改 / 下架
+Client --> ReservationComp : 预约 / 取消 / 确认收货
+Client --> AuditComp : 提交举报
+AdminUI --> AuditComp : 商品审核 / 处理举报
+AdminUI --> PenaltyComp : 封号 / 申诉复核 / 撤回
+AdminUI --> CategoryComp : 分类维护
+AdminUI --> LogComp : 查日志 / 导出报表 / 看统计
+
+' ---------- 模块之间的交互 ----------
+GoodsComp --> CategoryComp : 校验二级分类
+ReservationComp --> GoodsComp : 条件更新商品状态
+AuditComp --> GoodsComp : 审核 / 判违规
+AuditComp --> ReservationComp : 终止在途预约
+AuditComp --> PenaltyComp : 记违规 / 封号
+PenaltyComp --> UserPerm : 封禁 / 解封账号
+PenaltyComp --> GoodsComp : 下架在售商品
+ReservationComp --> NotifyComp : 预约结果 / 站内消息
+ReservationComp --> LogComp : 写操作日志
+GoodsComp --> LogComp : 写操作日志
+AuditComp --> LogComp : 写审核 / 处理日志
+NotifyComp --> ReservationComp : 超时取消 / 自动完成
+UserPerm --> SMS : 发送验证码
+
+' ---------- 数据访问（统一经仓储层，避免逐服务画线） ----------
+AppLayer ..> DataLayer : 通过仓储层读写
+BackupComp ..> BackupStore : 备份文件
+
+@enduml

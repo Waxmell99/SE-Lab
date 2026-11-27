@@ -1,0 +1,57 @@
+@startuml
+' ============================================================
+' 二手交易系统 - UML 时序图（预约：并发控制与幂等）
+' 实验二 AI 初稿（待人工修改）
+' 对应需求：REQ-009、REQ-013、REQ-014、REQ-015、REQ-019、REQ-020
+' ============================================================
+skinparam defaultFontName "Noto Sans CJK SC"
+skinparam dpi 150
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+skinparam shadowing false
+skinparam participantFontSize 13
+skinparam arrowFontSize 11
+
+actor 买家 as Buyer
+participant "商品详情页\nClient" as UI
+participant "预约交易服务\nReservationService" as RS
+participant "商品仓储\nGoodsRepository" as GR
+participant "预约仓储\nReservationRepository" as RR
+participant "日志服务\nLogService" as Log
+participant "通知服务\nNotificationService" as Notify
+
+Buyer -> UI : 点击“预约”
+UI -> RS : reserve(goodsId, buyerId, requestId, pageVersion)
+activate RS
+RS -> RS : 校验登录、非本人商品、\nrequestId 是否已处理
+
+alt requestId 已存在（重复提交）
+  RS -> RR : findByRequestId(requestId)
+  RR --> RS : 原预约记录
+  RS --> UI : 返回原结果\n（不新建、不报错）
+else 首次请求
+  RS -> GR : conditionalUpdateStatus(\ngoodsId, 已发布→已预约, pageVersion)
+  alt 影响 1 行（并发成功）
+    RS -> RR : insert(reservation)\n（requestId 唯一、同商品进行中唯一）
+    RR --> RS : reservationId
+    RS -> Log : record(预约成功)
+    RS -> Notify : send(买家/卖家：预约成功、双方手机号)
+    RS --> UI : 预约成功，返回预约记录
+  else 影响 0 行（已被约走 / 版本不一致）
+    RS -> GR : 查询当前状态与版本
+    GR --> RS : 已预约 / 已下架 / 当前价格
+    RS --> UI : 提示“已被人约走 / 页面已过期，请刷新”
+  end
+end
+
+deactivate RS
+
+note over RS
+  条件更新、插入预约、写日志、发通知
+  在同一事务内完成（REQ-020）。
+  并发时仅一个请求能更新成功（REQ-013）；
+  重复提交由 requestId 幂等返回（REQ-014）；
+  旧页面由 version 校验拒绝（REQ-015）。
+end note
+
+@enduml
