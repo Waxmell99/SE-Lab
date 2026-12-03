@@ -1,3 +1,4 @@
+/.vscode
 /lab1/report.pdf
 /lab2/实验2_221220064_刘姝俐/
 /lab2/实验2_221850073_成华睿/
@@ -11,4 +12,7 @@
 /lab3/code/*.db-*
 /lab3/code/imgui.ini
 /lab3/实验3_241220110_黄天宇.zip
-/.vscode
+/lab3/*.png
+/lab3/实验报告.md
+/lab3/code/README.md
+/lab4/实验四：软件分析、测试与修复.pdf
