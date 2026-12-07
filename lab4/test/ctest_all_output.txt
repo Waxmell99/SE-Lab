@@ -1,0 +1,88 @@
+UpdateCTestConfiguration  from :/home/waxmell/.cache/lab4_tools/build_cov/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/waxmell/.cache/lab4_tools/build_cov/DartConfiguration.tcl
+Test project /home/waxmell/.cache/lab4_tools/build_cov
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: SecondHandCoreTests
+
+1: Test command: /home/waxmell/.cache/lab4_tools/build_cov/secondhand_tests
+1: Working Directory: /home/waxmell/.cache/lab4_tools/build_cov
+1: Test timeout computed to be: 10000000
+1: ========================================
+1: SecondHand Core Tests Summary: 102 passed, 0 failed.
+1: ========================================
+1/3 Test #1: SecondHandCoreTests ..............   Passed    0.62 sec
+test 2
+    Start 2: SecondHandUnitGTest
+
+2: Test command: /home/waxmell/.cache/lab4_tools/build_cov/secondhand_unit_gtest
+2: Working Directory: /home/waxmell/.cache/lab4_tools/build_cov
+2: Test timeout computed to be: 10000000
+2: Running main() from /home/waxmell/.cache/lab4_tools/root/usr/src/googletest/googletest/src/gtest_main.cc
+2: [==========] Running 14 tests from 2 test suites.
+2: [----------] Global test environment set-up.
+2: [----------] 10 tests from GoodsStateMachineUnitTest
+2: [ RUN      ] GoodsStateMachineUnitTest.TerminalCompletedRejectsAllEvents
+2: [       OK ] GoodsStateMachineUnitTest.TerminalCompletedRejectsAllEvents (0 ms)
+2: [ RUN      ] GoodsStateMachineUnitTest.SubmitReviewValidAndInvalidBoundaries
+2: [       OK ] GoodsStateMachineUnitTest.SubmitReviewValidAndInvalidBoundaries (0 ms)
+2: [ RUN      ] GoodsStateMachineUnitTest.ReviewApproveAndRejectBoundaries
+2: [       OK ] GoodsStateMachineUnitTest.ReviewApproveAndRejectBoundaries (0 ms)
+2: [ RUN      ] GoodsStateMachineUnitTest.ReservationLifecycleTransitions
+2: [       OK ] GoodsStateMachineUnitTest.ReservationLifecycleTransitions (0 ms)
+2: [ RUN      ] GoodsStateMachineUnitTest.TakeDownBranchesAndReservedProtection
+2: [       OK ] GoodsStateMachineUnitTest.TakeDownBranchesAndReservedProtection (0 ms)
+2: [ RUN      ] GoodsStateMachineUnitTest.BanAutoTakeDownProtectsReservedGoods
+2: [       OK ] GoodsStateMachineUnitTest.BanAutoTakeDownProtectsReservedGoods (0 ms)
+2: [ RUN      ] GoodsStateMachineUnitTest.MarkViolationDecisionBranches
+2: [       OK ] GoodsStateMachineUnitTest.MarkViolationDecisionBranches (0 ms)
+2: [ RUN      ] GoodsStateMachineUnitTest.AppealRestoreTransitionsToTakenDownOnly
+2: [       OK ] GoodsStateMachineUnitTest.AppealRestoreTransitionsToTakenDownOnly (0 ms)
+2: [ RUN      ] GoodsStateMachineUnitTest.AdminRevokeRestoreWithAndWithoutTarget
+2: [       OK ] GoodsStateMachineUnitTest.AdminRevokeRestoreWithAndWithoutTarget (0 ms)
+2: [ RUN      ] GoodsStateMachineUnitTest.InvalidOutOfRangeEventRejectedSafely
+2: [       OK ] GoodsStateMachineUnitTest.InvalidOutOfRangeEventRejectedSafely (0 ms)
+2: [----------] 10 tests from GoodsStateMachineUnitTest (0 ms total)
+2: 
+2: [----------] 4 tests from SecurityModuleUnitTest
+2: [ RUN      ] SecurityModuleUnitTest.Sha256PaddingBoundariesAndVectors
+2: [       OK ] SecurityModuleUnitTest.Sha256PaddingBoundariesAndVectors (0 ms)
+2: [ RUN      ] SecurityModuleUnitTest.PasswordHashingAndVerificationBoundaries
+2: [       OK ] SecurityModuleUnitTest.PasswordHashingAndVerificationBoundaries (37 ms)
+2: [ RUN      ] SecurityModuleUnitTest.PhoneValidationAndMaskingBoundaries
+2: [       OK ] SecurityModuleUnitTest.PhoneValidationAndMaskingBoundaries (0 ms)
+2: [ RUN      ] SecurityModuleUnitTest.StringJoinSplitAndKeywordTokenization
+2: [       OK ] SecurityModuleUnitTest.StringJoinSplitAndKeywordTokenization (0 ms)
+2: [----------] 4 tests from SecurityModuleUnitTest (37 ms total)
+2: 
+2: [----------] Global test environment tear-down
+2: [==========] 14 tests from 2 test suites ran. (37 ms total)
+2: [  PASSED  ] 14 tests.
+2/3 Test #2: SecondHandUnitGTest ..............   Passed    0.04 sec
+test 3
+    Start 3: SecondHandIntegrationGTest
+
+3: Test command: /home/waxmell/.cache/lab4_tools/build_cov/secondhand_integration_gtest
+3: Working Directory: /home/waxmell/.cache/lab4_tools/build_cov
+3: Test timeout computed to be: 10000000
+3: Running main() from /home/waxmell/.cache/lab4_tools/root/usr/src/googletest/googletest/src/gtest_main.cc
+3: [==========] Running 1 test from 1 test suite.
+3: [----------] Global test environment set-up.
+3: [----------] 1 test from BottomUpIntegrationTest
+3: [ RUN      ] BottomUpIntegrationTest.EndToEndTradingConcurrencyAndGovernancePipeline
+3: [       OK ] BottomUpIntegrationTest.EndToEndTradingConcurrencyAndGovernancePipeline (39 ms)
+3: [----------] 1 test from BottomUpIntegrationTest (39 ms total)
+3: 
+3: [----------] Global test environment tear-down
+3: [==========] 1 test from 1 test suite ran. (39 ms total)
+3: [  PASSED  ] 1 test.
+3/3 Test #3: SecondHandIntegrationGTest .......   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.70 sec

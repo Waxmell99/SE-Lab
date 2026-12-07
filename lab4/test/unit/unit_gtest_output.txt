@@ -1,0 +1,40 @@
+Running main() from /home/waxmell/.cache/lab4_tools/root/usr/src/googletest/googletest/src/gtest_main.cc
+[==========] Running 14 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 10 tests from GoodsStateMachineUnitTest
+[ RUN      ] GoodsStateMachineUnitTest.TerminalCompletedRejectsAllEvents
+[       OK ] GoodsStateMachineUnitTest.TerminalCompletedRejectsAllEvents (0 ms)
+[ RUN      ] GoodsStateMachineUnitTest.SubmitReviewValidAndInvalidBoundaries
+[       OK ] GoodsStateMachineUnitTest.SubmitReviewValidAndInvalidBoundaries (0 ms)
+[ RUN      ] GoodsStateMachineUnitTest.ReviewApproveAndRejectBoundaries
+[       OK ] GoodsStateMachineUnitTest.ReviewApproveAndRejectBoundaries (0 ms)
+[ RUN      ] GoodsStateMachineUnitTest.ReservationLifecycleTransitions
+[       OK ] GoodsStateMachineUnitTest.ReservationLifecycleTransitions (0 ms)
+[ RUN      ] GoodsStateMachineUnitTest.TakeDownBranchesAndReservedProtection
+[       OK ] GoodsStateMachineUnitTest.TakeDownBranchesAndReservedProtection (0 ms)
+[ RUN      ] GoodsStateMachineUnitTest.BanAutoTakeDownProtectsReservedGoods
+[       OK ] GoodsStateMachineUnitTest.BanAutoTakeDownProtectsReservedGoods (0 ms)
+[ RUN      ] GoodsStateMachineUnitTest.MarkViolationDecisionBranches
+[       OK ] GoodsStateMachineUnitTest.MarkViolationDecisionBranches (0 ms)
+[ RUN      ] GoodsStateMachineUnitTest.AppealRestoreTransitionsToTakenDownOnly
+[       OK ] GoodsStateMachineUnitTest.AppealRestoreTransitionsToTakenDownOnly (0 ms)
+[ RUN      ] GoodsStateMachineUnitTest.AdminRevokeRestoreWithAndWithoutTarget
+[       OK ] GoodsStateMachineUnitTest.AdminRevokeRestoreWithAndWithoutTarget (0 ms)
+[ RUN      ] GoodsStateMachineUnitTest.InvalidOutOfRangeEventRejectedSafely
+[       OK ] GoodsStateMachineUnitTest.InvalidOutOfRangeEventRejectedSafely (0 ms)
+[----------] 10 tests from GoodsStateMachineUnitTest (0 ms total)
+
+[----------] 4 tests from SecurityModuleUnitTest
+[ RUN      ] SecurityModuleUnitTest.Sha256PaddingBoundariesAndVectors
+[       OK ] SecurityModuleUnitTest.Sha256PaddingBoundariesAndVectors (0 ms)
+[ RUN      ] SecurityModuleUnitTest.PasswordHashingAndVerificationBoundaries
+[       OK ] SecurityModuleUnitTest.PasswordHashingAndVerificationBoundaries (37 ms)
+[ RUN      ] SecurityModuleUnitTest.PhoneValidationAndMaskingBoundaries
+[       OK ] SecurityModuleUnitTest.PhoneValidationAndMaskingBoundaries (0 ms)
+[ RUN      ] SecurityModuleUnitTest.StringJoinSplitAndKeywordTokenization
+[       OK ] SecurityModuleUnitTest.StringJoinSplitAndKeywordTokenization (0 ms)
+[----------] 4 tests from SecurityModuleUnitTest (37 ms total)
+
+[----------] Global test environment tear-down
+[==========] 14 tests from 2 test suites ran. (38 ms total)
+[  PASSED  ] 14 tests.

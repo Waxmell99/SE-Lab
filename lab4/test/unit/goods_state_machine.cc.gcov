@@ -1,0 +1,452 @@
+        -:    0:Source:/mnt/d/Projects/SE-Lab/lab4/project/src/domain/goods_state_machine.cc
+        -:    0:Graph:/home/waxmell/.cache/lab4_tools/build_cov/CMakeFiles/secondhand_core.dir/src/domain/goods_state_machine.cc.gcno
+        -:    0:Data:/home/waxmell/.cache/lab4_tools/build_cov/CMakeFiles/secondhand_core.dir/src/domain/goods_state_machine.cc.gcda
+        -:    0:Runs:1
+        -:    1:// Copyright 2026 SE-Lab Second-Hand Trading System
+        -:    2:#include "secondhand/domain/goods_state_machine.h"
+        -:    3:
+        -:    4:namespace secondhand {
+        -:    5:
+function _ZN10secondhand17GoodsStateMachine10TransitionENS_11GoodsStatusENS_10GoodsEventESt8optionalIS1_E called 61 returned 100% blocks executed 56%
+       61:    6:ServiceResult<GoodsStatus> GoodsStateMachine::Transition(
+        -:    7:    GoodsStatus current,
+        -:    8:    GoodsEvent event,
+        -:    9:    std::optional<GoodsStatus> restore_target) {
+        -:   10:  // REQ-007 & REQ-008: COMPLETED is a strict terminal state.
+       61:   11:  if (current == GoodsStatus::kCompleted) {
+branch  0 taken 22 (fallthrough)
+branch  1 taken 39
+        -:   12:    return ServiceResult<GoodsStatus>::Failure(
+       44:   13:        "交易已完成是终点状态，不可改回，请使用“复制再卖”创建新商品");
+call    0 returned 22
+branch  1 taken 22 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 22
+branch  4 taken 22 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 22
+call    7 never executed
+call    8 never executed
+        -:   14:  }
+        -:   15:
+       39:   16:  switch (event) {
+branch  0 taken 6
+branch  1 taken 2
+branch  2 taken 3
+branch  3 taken 3
+branch  4 taken 2
+branch  5 taken 2
+branch  6 taken 3
+branch  7 taken 4
+branch  8 taken 6
+branch  9 taken 3
+branch 10 taken 4
+branch 11 taken 1
+        6:   17:    case GoodsEvent::kSubmitReview:
+        6:   18:      if (current == GoodsStatus::kDraft ||
+branch  0 taken 5 (fallthrough)
+branch  1 taken 1
+branch  2 taken 1 (fallthrough)
+branch  3 taken 4
+        -:   19:          current == GoodsStatus::kTakenDown) {
+        4:   20:        return ServiceResult<GoodsStatus>::Success(GoodsStatus::kPendingReview);
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+branch  4 taken 2 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2
+call    7 never executed
+call    8 never executed
+        -:   21:      }
+        -:   22:      return ServiceResult<GoodsStatus>::Failure(
+        8:   23:          "仅草稿或已下架商品可提交审核（当前状态：" +
+call    0 returned 4
+branch  1 taken 4 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 4
+call    4 never executed
+       12:   24:          ToDisplayString(current) + "）");
+call    0 returned 4
+branch  1 taken 4 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 4
+branch  4 taken 4 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 4
+branch  7 taken 4 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 4
+call   10 returned 4
+call   11 never executed
+call   12 never executed
+call   13 never executed
+        -:   25:
+        2:   26:    case GoodsEvent::kApprove:
+        2:   27:      if (current == GoodsStatus::kPendingReview) {
+branch  0 taken 1 (fallthrough)
+branch  1 taken 1
+        2:   28:        return ServiceResult<GoodsStatus>::Success(GoodsStatus::kPublished);
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:   29:      }
+        -:   30:      return ServiceResult<GoodsStatus>::Failure(
+        2:   31:          "仅待审核商品允许审核通过（已下架商品须重新提交审核）");
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:   32:
+        3:   33:    case GoodsEvent::kReject:
+        3:   34:      if (current == GoodsStatus::kPendingReview) {
+branch  0 taken 1 (fallthrough)
+branch  1 taken 2
+        2:   35:        return ServiceResult<GoodsStatus>::Success(GoodsStatus::kDraft);
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:   36:      }
+        4:   37:      return ServiceResult<GoodsStatus>::Failure("仅待审核商品可执行审核驳回");
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+branch  4 taken 2 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2
+call    7 never executed
+call    8 never executed
+        -:   38:
+        3:   39:    case GoodsEvent::kReserve:
+        3:   40:      if (current == GoodsStatus::kPublished) {
+branch  0 taken 1 (fallthrough)
+branch  1 taken 2
+        2:   41:        return ServiceResult<GoodsStatus>::Success(GoodsStatus::kReserved);
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:   42:      }
+        -:   43:      return ServiceResult<GoodsStatus>::Failure(
+        2:   44:          "仅已发布商品可被预约（当前状态：" + ToDisplayString(current) + "）");
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+branch  4 taken 2 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2
+branch  7 taken 2 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 2
+branch 10 taken 2 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 2
+call   13 returned 2
+call   14 returned 2
+call   15 never executed
+call   16 never executed
+call   17 never executed
+call   18 never executed
+        -:   45:
+        2:   46:    case GoodsEvent::kReleaseReservation:
+        2:   47:      if (current == GoodsStatus::kReserved) {
+branch  0 taken 1 (fallthrough)
+branch  1 taken 1
+        2:   48:        return ServiceResult<GoodsStatus>::Success(GoodsStatus::kPublished);
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:   49:      }
+        2:   50:      return ServiceResult<GoodsStatus>::Failure("仅已预约商品可释放回已发布");
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:   51:
+        2:   52:    case GoodsEvent::kComplete:
+        2:   53:      if (current == GoodsStatus::kReserved) {
+branch  0 taken 1 (fallthrough)
+branch  1 taken 1
+        2:   54:        return ServiceResult<GoodsStatus>::Success(GoodsStatus::kCompleted);
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:   55:      }
+        2:   56:      return ServiceResult<GoodsStatus>::Failure("仅已预约商品可流转至交易完成");
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:   57:
+        3:   58:    case GoodsEvent::kTakeDown:
+        3:   59:      if (current == GoodsStatus::kReserved) {
+branch  0 taken 1 (fallthrough)
+branch  1 taken 2
+        -:   60:        return ServiceResult<GoodsStatus>::Failure(
+        2:   61:            "商品处于已预约期间禁止直接下架，请先取消预约或由卖家拒绝");
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:   62:      }
+        2:   63:      if (current == GoodsStatus::kPublished) {
+branch  0 taken 1 (fallthrough)
+branch  1 taken 1
+        2:   64:        return ServiceResult<GoodsStatus>::Success(GoodsStatus::kTakenDown);
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:   65:      }
+        -:   66:      return ServiceResult<GoodsStatus>::Failure(
+        1:   67:          "仅已发布商品可执行下架（当前状态：" + ToDisplayString(current) + "）");
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+branch  7 taken 1 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 1
+branch 10 taken 1 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 1
+call   13 returned 1
+call   14 returned 1
+call   15 never executed
+call   16 never executed
+call   17 never executed
+call   18 never executed
+        -:   68:
+        4:   69:    case GoodsEvent::kBanAutoTakeDown:
+        -:   70:      // REQ-005: Ban takes down saleable (PUBLISHED) goods, never RESERVED goods.
+        4:   71:      if (current == GoodsStatus::kPublished ||
+branch  0 taken 3 (fallthrough)
+branch  1 taken 1
+branch  2 taken 1 (fallthrough)
+branch  3 taken 2
+        -:   72:          current == GoodsStatus::kPendingReview) {
+        4:   73:        return ServiceResult<GoodsStatus>::Success(GoodsStatus::kTakenDown);
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+branch  4 taken 2 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2
+call    7 never executed
+call    8 never executed
+        -:   74:      }
+        -:   75:      return ServiceResult<GoodsStatus>::Failure(
+        2:   76:          "封号不强制下架当前状态的商品：" + ToDisplayString(current));
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+branch  4 taken 2 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2
+branch  7 taken 2 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 2
+call   10 returned 2
+call   11 never executed
+call   12 never executed
+call   13 never executed
+        -:   77:
+        6:   78:    case GoodsEvent::kMarkViolation:
+        6:   79:      if (current == GoodsStatus::kPublished ||
+branch  0 taken 5 (fallthrough)
+branch  1 taken 1
+branch  2 taken 4 (fallthrough)
+branch  3 taken 1
+        4:   80:          current == GoodsStatus::kReserved ||
+branch  0 taken 3 (fallthrough)
+branch  1 taken 1
+        3:   81:          current == GoodsStatus::kPendingReview ||
+branch  0 taken 1 (fallthrough)
+branch  1 taken 2
+        -:   82:          current == GoodsStatus::kTakenDown) {
+        8:   83:        return ServiceResult<GoodsStatus>::Success(GoodsStatus::kViolation);
+call    0 returned 4
+branch  1 taken 4 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 4
+branch  4 taken 4 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 4
+call    7 never executed
+call    8 never executed
+        -:   84:      }
+        -:   85:      return ServiceResult<GoodsStatus>::Failure(
+        2:   86:          "当前状态不可判违规：" + ToDisplayString(current));
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+branch  4 taken 2 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2
+branch  7 taken 2 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 2
+call   10 returned 2
+call   11 never executed
+call   12 never executed
+call   13 never executed
+        -:   87:
+        3:   88:    case GoodsEvent::kAppealRestore:
+        -:   89:      // REQ-016: Approved appeal restores VIOLATION to TAKEN_DOWN (not PUBLISHED).
+        3:   90:      if (current == GoodsStatus::kViolation) {
+branch  0 taken 1 (fallthrough)
+branch  1 taken 2
+        2:   91:        return ServiceResult<GoodsStatus>::Success(GoodsStatus::kTakenDown);
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:   92:      }
+        4:   93:      return ServiceResult<GoodsStatus>::Failure("仅违规商品可通过申诉恢复为已下架");
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+branch  4 taken 2 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2
+call    7 never executed
+call    8 never executed
+        -:   94:
+        4:   95:    case GoodsEvent::kAdminRevokeRestore:
+        -:   96:      // REQ-031: Admin revocation restores pre-operation state recorded in log.
+        4:   97:      if (current == GoodsStatus::kViolation ||
+branch  0 taken 2 (fallthrough)
+branch  1 taken 2
+branch  2 taken 1 (fallthrough)
+branch  3 taken 1
+        -:   98:          current == GoodsStatus::kTakenDown) {
+        3:   99:        if (!restore_target.has_value()) {
+call    0 returned 3
+branch  1 taken 1 (fallthrough)
+branch  2 taken 2
+        2:  100:          return ServiceResult<GoodsStatus>::Failure("缺少操作前状态，无法撤回");
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:  101:        }
+        4:  102:        return ServiceResult<GoodsStatus>::Success(*restore_target);
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+call    4 returned 2
+branch  5 taken 2 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 2
+call    8 never executed
+call    9 never executed
+        -:  103:      }
+        2:  104:      return ServiceResult<GoodsStatus>::Failure("当前商品状态不支持撤回恢复");
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+call    8 never executed
+        -:  105:  }
+        -:  106:
+        2:  107:  return ServiceResult<GoodsStatus>::Failure("未知的状态转换事件");
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 never executed
+        -:  108:}
+        -:  109:
+function _ZN10secondhand17GoodsStateMachine13CanTransitionENS_11GoodsStatusENS_10GoodsEventE called 11 returned 100% blocks executed 78%
+       11:  110:bool GoodsStateMachine::CanTransition(GoodsStatus current, GoodsEvent event) {
+       11:  111:  return Transition(current, event, GoodsStatus::kTakenDown).ok;
+call    0 returned 11
+call    1 returned 11
+branch  2 taken 11 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 11
+        -:  112:}
+        -:  113:
+        -:  114:}  // namespace secondhand
