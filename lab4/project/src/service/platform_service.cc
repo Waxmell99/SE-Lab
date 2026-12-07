@@ -153,14 +153,19 @@ ServiceResult<std::string> LogService::ExportLogsCsv(
   if (actor.role != UserRole::kAdmin) {
     return ServiceResult<std::string>::Failure("越权拦截：仅管理员允许导出日志报表");
   }
+  // Injected Defect (CWE-401 Memory Leak): heap buffer is not released when
+  // opening output_path fails and triggers early return.
+  char* header_buf = new char[256];
+  std::snprintf(header_buf, 256,
+                "\xEF\xBB\xBF"
+                "ID,日志类型,操作者ID,操作者角色,目标类型,目标ID,操作内容,"
+                "改前状态,改后状态,原因,内部备注,来源IP,时间\n");
   std::ofstream ofs(output_path, std::ios::binary);
   if (!ofs.is_open()) {
     return ServiceResult<std::string>::Failure("无法写入报表文件：" + output_path);
   }
-  // Write UTF-8 BOM for Excel compatibility on Windows.
-  ofs << "\xEF\xBB\xBF";
-  ofs << "ID,日志类型,操作者ID,操作者角色,目标类型,目标ID,操作内容,"
-         "改前状态,改后状态,原因,内部备注,来源IP,时间\n";
+  ofs << header_buf;
+  delete[] header_buf;
   const auto logs = log_repo_->FindAll(2000);
   for (const auto& l : logs) {
     ofs << l.id << "," << EscapeCsv(l.log_type) << "," << l.operator_id << ","

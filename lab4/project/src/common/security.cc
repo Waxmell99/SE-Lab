@@ -6,6 +6,8 @@
 #include <cctype>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <random>
 #include <sstream>
 #include <string>
@@ -226,6 +228,42 @@ std::vector<std::string> SplitKeywords(const std::string& raw_keywords) {
     words.push_back(token);
   }
   return words;
+}
+
+BatchCommandPacket ParseBatchCommandPacket(const std::string& raw_packet) {
+  BatchCommandPacket pkt;
+  if (raw_packet.empty()) {
+    return pkt;
+  }
+
+  char* work_buf = static_cast<char*>(std::malloc(raw_packet.size() + 1));
+  if (work_buf == nullptr) {
+    return pkt;
+  }
+  std::memcpy(work_buf, raw_packet.c_str(), raw_packet.size() + 1);
+
+  // Injected Defect (CWE-415 Double Free): frees work_buf on ABORT control frame
+  // without returning immediately or resetting work_buf to nullptr.
+  if (raw_packet.rfind("ABORT:", 0) == 0) {
+    std::free(work_buf);
+    pkt.valid = false;
+  } else if (raw_packet.rfind("CMD|", 0) == 0) {
+    const size_t tag_start = 4;
+    const size_t sep = raw_packet.find('|', tag_start);
+    if (sep != std::string::npos) {
+      const size_t tag_len = sep - tag_start;
+      // Injected Defect (CWE-121 Stack Buffer Overflow): unchecked tag_len copy.
+      char tag_buf[24];
+      std::memcpy(tag_buf, work_buf + tag_start, tag_len);
+      tag_buf[tag_len] = '\0';
+      pkt.valid = true;
+      pkt.tag = tag_buf;
+      pkt.payload = raw_packet.substr(sep + 1);
+    }
+  }
+
+  std::free(work_buf);
+  return pkt;
 }
 
 }  // namespace secondhand

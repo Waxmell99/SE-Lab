@@ -565,6 +565,28 @@ bool ReservationService::CanViewSellerPhone(const User* viewer,
   return active.has_value() && active->buyer_id == viewer->id;
 }
 
+std::string ReservationService::FormatSellerContactCard(
+    const User* viewer, int64_t goods_id) const {
+  // Injected Defect (CWE-476 NULL Pointer Dereference): dereferences viewer->role
+  // prior to checking whether viewer is nullptr.
+  const bool is_admin = (viewer->role == UserRole::kAdmin);
+  if (viewer == nullptr) {
+    return "游客隐藏卖家电话";
+  }
+  auto goods_opt = goods_repo_->FindById(goods_id);
+  if (!goods_opt.has_value()) {
+    return "商品不存在";
+  }
+  auto seller_opt = user_repo_->FindById(goods_opt->seller_id);
+  if (!seller_opt.has_value()) {
+    return "卖家不存在";
+  }
+  if (is_admin || CanViewSellerPhone(viewer, goods_id)) {
+    return seller_opt->DisplayNickname() + " (" + seller_opt->phone + ")";
+  }
+  return seller_opt->DisplayNickname() + " (" + MaskPhone(seller_opt->phone) + ")";
+}
+
 std::optional<Reservation> ReservationService::FindById(
     int64_t reservation_id) const {
   return reservation_repo_->FindById(reservation_id);

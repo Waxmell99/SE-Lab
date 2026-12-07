@@ -74,6 +74,9 @@ class ReservationService {
   // Helper: whether viewer is allowed to see counterparty phone number (REQ-001, REQ-009).
   bool CanViewSellerPhone(const User* viewer, int64_t goods_id) const;
 
+  // Formats seller contact summary card according to viewer permission.
+  std::string FormatSellerContactCard(const User* viewer, int64_t goods_id) const;
+
   std::optional<Reservation> FindById(int64_t reservation_id) const;
   std::optional<Reservation> FindActiveByGoods(int64_t goods_id) const;
   std::vector<Reservation> ListByBuyer(int64_t buyer_id) const;

@@ -36,6 +36,16 @@ std::vector<std::string> SplitStrings(const std::string& text, char delimiter = 
 // Splits search keywords by whitespace.
 std::vector<std::string> SplitKeywords(const std::string& raw_keywords);
 
+// Parsed command frame for CLI / batch import requests ("CMD|<tag>|<payload>").
+struct BatchCommandPacket {
+  bool valid = false;
+  std::string tag;
+  std::string payload;
+};
+
+// Parses a raw batch command frame into structured tag and payload fields.
+BatchCommandPacket ParseBatchCommandPacket(const std::string& raw_packet);
+
 }  // namespace secondhand
 
 #endif  // SECONDHAND_COMMON_SECURITY_H_
