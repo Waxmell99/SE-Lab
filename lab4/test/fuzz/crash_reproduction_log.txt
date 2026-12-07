@@ -1,0 +1,52 @@
+========================================================
+Crash sample: id_000000,sig_06,src_000002,time_830,execs_775,op_havoc,rep_4
+0000000  43  4d  44  7c  47  55  45  53  54  45  53  54  54  43  6b  55
+          C   M   D   |   G   U   E   S   T   E   S   T   T   C   k   U
+0000020  45  53  54  5f  54  43  6b  55  45  53  54  5f  43  41  52  58
+          E   S   T   _   T   C   k   U   E   S   T   _   C   A   R   X
+0000040  41  52  58  7c  31  30  31
+          A   R   X   |   1   0   1
+*** buffer overflow detected ***: terminated
+Reproduced exit status: 134
+========================================================
+Crash sample: id_000001,sig_11,src_000002,time_2685,execs_2835,op_havoc,rep_1
+0000000  43  4d  44  7c  47  55  45  53  54  5f  43  41  52  44  7c  47
+          C   M   D   |   G   U   E   S   T   _   C   A   R   D   |   G
+0000020  55  58  7c  31  30  31
+          U   X   |   1   0   1
+0000026
+Reproduced exit status: 139
+========================================================
+Crash sample: id_000002,sig_11,src_000002,time_6084,execs_7348,op_havoc,rep_3
+0000000  43  4d  44  7c  47  55  45  53  54  5f  43  41  52  44  7c  47
+          C   M   D   |   G   U   E   S   T   _   C   A   R   D   |   G
+0000020  55  41  53  54  5f  43  41  52  58  7c  31  30  58  7c  31  b0
+          U   A   S   T   _   C   A   R   X   |   1   0   X   |   1 260
+0000040  31
+          1
+Reproduced exit status: 139
+========================================================
+Crash sample: id_000003,sig_11,src_000002,time_7170,execs_8842,op_havoc,rep_1
+0000000  43  4d  44  7c  47  55  45  53  54  5f  43  41  52  44  7c  31
+          C   M   D   |   G   U   E   S   T   _   C   A   R   D   |   1
+0000020  30  31
+          0   1
+0000022
+Reproduced exit status: 139
+========================================================
+Crash sample: id_000004,sig_11,src_000002,time_8870,execs_11029,op_havoc,rep_1
+0000000  43  4d  44  7c  47  55  45  53  54  5f  43  41  52  44  7c  47
+          C   M   D   |   G   U   E   S   T   _   C   A   R   D   |   G
+0000020  55  45  53  54  5f  43  58  7c  31  30  31
+          U   E   S   T   _   C   X   |   1   0   1
+0000033
+Reproduced exit status: 139
+========================================================
+Crash sample: id_000005,sig_11,src_000002,time_16907,execs_22048,op_havoc,rep_2
+0000000  43  4d  44  7c  47  55  45  53  54  5f  43  41  52  44  7c  47
+          C   M   D   |   G   U   E   S   T   _   C   A   R   D   |   G
+0000020  20  43  4d  44  7c  47  55  45  53  54  5f  43  41  52  44  7c
+              C   M   D   |   G   U   E   S   T   _   C   A   R   D   |
+0000040  47  20  00  53  54  5f  43  41  58  7c  31  30  00  53  54  5f
+          G      \0   S   T   _   C   A   X   |   1   0  \0   S   T   _
+Reproduced exit status: 139
