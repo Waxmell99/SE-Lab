@@ -1,0 +1,54 @@
+# 工作流名称：校园二手交易系统（拾物集）持续集成流水线
+name: SecondHand C++17 Project CI
+
+# 触发工作流的事件：
+# 1. 当有代码推送到 main 分支时自动触发
+# 2. 当有人向 main 分支发起 Pull Request 时自动触发
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# 工作流包含的任务 (jobs)
+jobs:
+  build-and-test:
+    # 指定运行此任务的云端操作系统环境为最新版 Ubuntu Linux
+    runs-on: ubuntu-latest
+
+    # 任务包含的执行步骤 (steps)
+    steps:
+      # 第一步：检出 GitHub 代码仓库最新代码
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 第二步：安装 C++17 编译工具链、CMake、SQLite3 开发库与 GoogleTest 测试框架
+      - name: Install C++17 build dependencies and GoogleTest
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libsqlite3-dev libgtest-dev googletest gcovr
+
+      # 第三步：使用 CMake 配置跨平台核心库与全部测试套件（启用覆盖率插桩与 GoogleTest）
+      - name: Configure CMake project
+        run: |
+          cmake -S . -B build-ci \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DSECONDHAND_BUILD_GUI=OFF \
+            -DSECONDHAND_BUILD_GTEST=ON \
+            -DSECONDHAND_ENABLE_COVERAGE=ON
+
+      # 第四步：并行编译核心静态库 secondhand_core 与全部单元测试/集成测试可执行程序
+      - name: Build core library and test suites
+        run: |
+          cmake --build build-ci -j $(nproc)
+
+      # 第五步：通过 CTest 自动执行所有单元测试（GTest）与集成测试，失败时输出详细断言日志
+      - name: Run all unit and integration tests with CTest
+        run: |
+          ctest --test-dir build-ci --output-on-failure -V
+
+      # 第六步：生成核心子功能模块（GoodsStateMachine）语句与分支覆盖率统计摘要
+      - name: Generate gcov coverage summary
+        working-directory: build-ci
+        run: |
+          gcov -b -c CMakeFiles/secondhand_core.dir/src/domain/goods_state_machine.cc.o
