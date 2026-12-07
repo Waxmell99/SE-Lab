@@ -567,12 +567,11 @@ bool ReservationService::CanViewSellerPhone(const User* viewer,
 
 std::string ReservationService::FormatSellerContactCard(
     const User* viewer, int64_t goods_id) const {
-  // Injected Defect (CWE-476 NULL Pointer Dereference): dereferences viewer->role
-  // prior to checking whether viewer is nullptr.
-  const bool is_admin = (viewer->role == UserRole::kAdmin);
-  if (viewer == nullptr) {
+  // Fixed CWE-476 (NULL Pointer Dereference): validate pointer before dereferencing.
+  if (viewer == nullptr || viewer->role == UserRole::kGuest) {
     return "游客隐藏卖家电话";
   }
+  const bool is_admin = (viewer->role == UserRole::kAdmin);
   auto goods_opt = goods_repo_->FindById(goods_id);
   if (!goods_opt.has_value()) {
     return "商品不存在";

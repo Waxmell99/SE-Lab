@@ -5,13 +5,18 @@
 
 #include <gtest/gtest.h>
 
+#include <limits>
+#include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
+#include "secondhand/common/clock.h"
 #include "secondhand/common/security.h"
 #include "secondhand/domain/enums.h"
 #include "secondhand/domain/goods_state_machine.h"
+#include "secondhand/service/app_context.h"
 
 namespace secondhand {
 namespace {
@@ -271,6 +276,93 @@ TEST(SecurityModuleUnitTest, StringJoinSplitAndKeywordTokenization) {
   const auto kw = SplitKeywords("  键盘   显示器\t耳机 ");
   ASSERT_EQ(kw.size(), 3u);
   EXPECT_EQ(kw[1], "显示器");
+}
+
+// Case 15 (Regression for CWE-415 Double Free): ABORT control packet must not double-free.
+TEST(DefectRepairRegressionTest, BatchPacketAbortFrameNoDoubleFree) {
+  const auto pkt = ParseBatchCommandPacket("ABORT:SESSION_TIMEOUT");
+  EXPECT_FALSE(pkt.valid);
+  EXPECT_TRUE(pkt.tag.empty());
+}
+
+// Case 16 (Regression for CWE-121 Stack Buffer Overflow): Oversized tag >= 24 bytes rejected.
+TEST(DefectRepairRegressionTest, BatchPacketOversizedTagRejectedSafely) {
+  const auto valid_pkt = ParseBatchCommandPacket("CMD|SEARCH|laptop");
+  ASSERT_TRUE(valid_pkt.valid);
+  EXPECT_EQ(valid_pkt.tag, "SEARCH");
+  EXPECT_EQ(valid_pkt.payload, "laptop");
+
+  const std::string long_tag(35, 'A');
+  const auto overflow_pkt = ParseBatchCommandPacket("CMD|" + long_tag + "|101");
+  EXPECT_FALSE(overflow_pkt.valid);
+}
+
+// Case 17 (Regression for CWE-476 NULL Pointer Dereference): Guest nullptr viewer returns safely.
+TEST(DefectRepairRegressionTest, FormatSellerContactCardHandlesNullViewer) {
+  auto clock = std::make_unique<FakeClock>(1765000000);
+  AppContext ctx(":memory:", "reg_backups", std::move(clock));
+  ASSERT_TRUE(ctx.Initialize());
+  EXPECT_EQ(ctx.reservation_service()->FormatSellerContactCard(nullptr, 1),
+            "游客隐藏卖家电话");
+}
+
+// Case 18 (Regression for CWE-401 Memory Leak): ExportLogsCsv invalid path returns clean failure.
+TEST(DefectRepairRegressionTest, ExportLogsCsvInvalidPathNoLeak) {
+  auto clock = std::make_unique<FakeClock>(1765000000);
+  AppContext ctx(":memory:", "reg_backups", std::move(clock));
+  ASSERT_TRUE(ctx.Initialize());
+  User admin;
+  admin.id = 1;
+  admin.role = UserRole::kAdmin;
+  admin.status = AccountStatus::kActive;
+  auto res = ctx.log_service()->ExportLogsCsv(
+      admin, "/nonexistent_dir_lab4/impossible/report.csv");
+  EXPECT_FALSE(res.ok);
+}
+
+// Case 19 (Regression for CWE-20 Floating-Point NaN/Inf Bypass): NaN & Inf prices rejected.
+TEST(DefectRepairRegressionTest, CreateGoodsRejectsNaNAndInfinitePrices) {
+  auto clock = std::make_unique<FakeClock>(1765000000);
+  AppContext ctx(":memory:", "reg_backups", std::move(clock));
+  ASSERT_TRUE(ctx.Initialize());
+
+  User admin;
+  admin.phone = "13800000000";
+  admin.nickname = "Admin";
+  admin.password_hash = HashPassword("admin123");
+  admin.role = UserRole::kAdmin;
+  admin.status = AccountStatus::kActive;
+  admin.id = *ctx.user_repo()->Insert(admin).data;
+
+  const User seller =
+      *ctx.auth_service()->Register("13812345678", "SellerA", "pass123").data;
+  const auto root = ctx.category_service()->CreateCategory(admin, "电子", 0);
+  const auto leaf =
+      ctx.category_service()->CreateCategory(admin, "手机", root.data->id);
+
+  const double nan_val = std::numeric_limits<double>::quiet_NaN();
+  const double inf_val = std::numeric_limits<double>::infinity();
+  EXPECT_FALSE(ctx.goods_service()
+                   ->CreateGoods(seller, leaf.data->id, "测试手机", "描述",
+                                 nan_val, "九成新", "仙林", {}, false)
+                   .ok);
+  EXPECT_FALSE(ctx.goods_service()
+                   ->CreateGoods(seller, leaf.data->id, "测试手机", "描述",
+                                 inf_val, "九成新", "仙林", {}, false)
+                   .ok);
+}
+
+// Case 20 (Regression for CWE-190 Pagination Offset Overflow): Huge page index executes safely.
+TEST(DefectRepairRegressionTest, SearchPaginationLargePageNoSignedOverflow) {
+  auto clock = std::make_unique<FakeClock>(1765000000);
+  AppContext ctx(":memory:", "reg_backups", std::move(clock));
+  ASSERT_TRUE(ctx.Initialize());
+
+  GoodsQuery q;
+  q.page = 1073741825;  // Bitwuzla counterexample from ESBMC CWE-190 verification
+  q.page_size = 65;
+  const auto res = ctx.search_service()->Search(q);
+  EXPECT_TRUE(res.items.empty());
 }
 
 }  // namespace

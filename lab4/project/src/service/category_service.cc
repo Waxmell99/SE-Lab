@@ -1,6 +1,8 @@
 // Copyright 2026 SE-Lab Second-Hand Trading System
 #include "secondhand/service/category_service.h"
 
+#include <algorithm>
+#include <iterator>
 #include <string>
 #include <vector>
 
@@ -113,12 +115,10 @@ std::vector<Category> CategoryService::ListAll() const {
 }
 
 std::vector<Category> CategoryService::ListEnabledLeafCategories() const {
+  const auto all = category_repo_->FindAll();
   std::vector<Category> leaves;
-  for (const auto& c : category_repo_->FindAll()) {
-    if (c.level == 2 && c.enabled) {
-      leaves.push_back(c);
-    }
-  }
+  std::copy_if(all.begin(), all.end(), std::back_inserter(leaves),
+               [](const Category& c) { return c.level == 2 && c.enabled; });
   return leaves;
 }
 

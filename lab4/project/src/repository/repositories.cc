@@ -277,7 +277,7 @@ int CategoryRepository::CountChildren(int64_t category_id) const {
 
 GoodsRepository::GoodsRepository(Database* db) : db_(db) {}
 
-Goods GoodsRepository::MapRow(const Statement& stmt) const {
+Goods GoodsRepository::MapRow(const Statement& stmt) {
   Goods g;
   g.id = stmt.ColumnInt64(0);
   g.seller_id = stmt.ColumnInt64(1);
@@ -458,7 +458,7 @@ int GoodsRepository::CountPublishedRecentlyBySeller(int64_t seller_id,
 SearchPage GoodsRepository::Search(const GoodsQuery& query) const {
   SearchPage page;
   page.page = query.page < 1 ? 1 : query.page;
-  page.page_size = query.page_size < 1 ? 20 : query.page_size;
+  page.page_size = query.page_size < 1 ? 20 : (query.page_size > 200 ? 200 : query.page_size);
 
   std::ostringstream where;
   where << " WHERE 1=1";
@@ -564,8 +564,11 @@ SearchPage GoodsRepository::Search(const GoodsQuery& query) const {
   Statement stmt(db_->Handle(), select_sql);
   if (stmt.Valid()) {
     int col = bind_all(&stmt);
+    // Fixed CWE-190 (Signed Integer Overflow): compute SQLite OFFSET in 64-bit int64_t.
+    const int64_t offset =
+        static_cast<int64_t>(page.page - 1) * static_cast<int64_t>(page.page_size);
     stmt.BindInt(col++, page.page_size);
-    stmt.BindInt(col++, (page.page - 1) * page.page_size);
+    stmt.BindInt64(col++, offset);
     while (stmt.Step() == SQLITE_ROW) {
       page.items.push_back(MapRow(stmt));
     }
@@ -577,7 +580,7 @@ SearchPage GoodsRepository::Search(const GoodsQuery& query) const {
 
 ReservationRepository::ReservationRepository(Database* db) : db_(db) {}
 
-Reservation ReservationRepository::MapRow(const Statement& stmt) const {
+Reservation ReservationRepository::MapRow(const Statement& stmt) {
   Reservation r;
   r.id = stmt.ColumnInt64(0);
   r.goods_id = stmt.ColumnInt64(1);
@@ -600,7 +603,8 @@ Reservation ReservationRepository::MapRow(const Statement& stmt) const {
   return r;
 }
 
-ServiceResult<int64_t> ReservationRepository::Insert(const Reservation& r) {
+ServiceResult<int64_t> ReservationRepository::Insert(
+    const Reservation& reservation) {
   Statement stmt(db_->Handle(),
                  "INSERT INTO reservations(goods_id, buyer_id, seller_id, status, "
                  "created_at, seller_delivered_at, meeting_time, meeting_place, "
@@ -610,23 +614,23 @@ ServiceResult<int64_t> ReservationRepository::Insert(const Reservation& r) {
   if (!stmt.Valid()) {
     return ServiceResult<int64_t>::Failure(stmt.LastError());
   }
-  stmt.BindInt64(1, r.goods_id);
-  stmt.BindInt64(2, r.buyer_id);
-  stmt.BindInt64(3, r.seller_id);
-  stmt.BindText(4, ToDbString(r.status));
-  stmt.BindInt64(5, r.created_at);
-  stmt.BindInt64(6, r.seller_delivered_at);
-  stmt.BindText(7, r.meeting_time);
-  stmt.BindText(8, r.meeting_place);
-  stmt.BindText(9, r.buyer_message);
-  stmt.BindText(10, r.reject_reason);
-  stmt.BindInt64(11, r.cancelled_by);
-  stmt.BindInt64(12, r.cancelled_at);
-  stmt.BindInt64(13, r.completed_at);
-  stmt.BindDouble(14, r.deal_price);
-  stmt.BindText(15, r.request_id);
-  stmt.BindInt(16, r.version);
-  stmt.BindInt(17, r.reminder_48h_sent ? 1 : 0);
+  stmt.BindInt64(1, reservation.goods_id);
+  stmt.BindInt64(2, reservation.buyer_id);
+  stmt.BindInt64(3, reservation.seller_id);
+  stmt.BindText(4, ToDbString(reservation.status));
+  stmt.BindInt64(5, reservation.created_at);
+  stmt.BindInt64(6, reservation.seller_delivered_at);
+  stmt.BindText(7, reservation.meeting_time);
+  stmt.BindText(8, reservation.meeting_place);
+  stmt.BindText(9, reservation.buyer_message);
+  stmt.BindText(10, reservation.reject_reason);
+  stmt.BindInt64(11, reservation.cancelled_by);
+  stmt.BindInt64(12, reservation.cancelled_at);
+  stmt.BindInt64(13, reservation.completed_at);
+  stmt.BindDouble(14, reservation.deal_price);
+  stmt.BindText(15, reservation.request_id);
+  stmt.BindInt(16, reservation.version);
+  stmt.BindInt(17, reservation.reminder_48h_sent ? 1 : 0);
   if (stmt.Step() != SQLITE_DONE) {
     return ServiceResult<int64_t>::Failure(stmt.LastError());
   }
@@ -801,7 +805,7 @@ bool ReservationRepository::Mark48hReminderSent(int64_t reservation_id) {
 
 ReportRepository::ReportRepository(Database* db) : db_(db) {}
 
-Report ReportRepository::MapRow(const Statement& stmt) const {
+Report ReportRepository::MapRow(const Statement& stmt) {
   Report r;
   r.id = stmt.ColumnInt64(0);
   r.reporter_id = stmt.ColumnInt64(1);
@@ -909,7 +913,7 @@ bool ReportRepository::UpdateHandled(int64_t report_id,
 
 PenaltyRepository::PenaltyRepository(Database* db) : db_(db) {}
 
-Penalty PenaltyRepository::MapRow(const Statement& stmt) const {
+Penalty PenaltyRepository::MapRow(const Statement& stmt) {
   Penalty p;
   p.id = stmt.ColumnInt64(0);
   p.user_id = stmt.ColumnInt64(1);
@@ -984,7 +988,7 @@ bool PenaltyRepository::MarkRevoked(int64_t penalty_id, int64_t revoked_at) {
 
 AppealRepository::AppealRepository(Database* db) : db_(db) {}
 
-Appeal AppealRepository::MapRow(const Statement& stmt) const {
+Appeal AppealRepository::MapRow(const Statement& stmt) {
   Appeal a;
   a.id = stmt.ColumnInt64(0);
   a.user_id = stmt.ColumnInt64(1);
@@ -1087,7 +1091,7 @@ bool AppealRepository::UpdateReview(int64_t appeal_id,
 
 LogRepository::LogRepository(Database* db) : db_(db) {}
 
-OperationLog LogRepository::MapRow(const Statement& stmt) const {
+OperationLog LogRepository::MapRow(const Statement& stmt) {
   OperationLog l;
   l.id = stmt.ColumnInt64(0);
   l.log_type = stmt.ColumnText(1);
@@ -1185,7 +1189,7 @@ bool LogRepository::MarkRevoked(int64_t log_id, int64_t revoked_at) {
 
 NotificationRepository::NotificationRepository(Database* db) : db_(db) {}
 
-Notification NotificationRepository::MapRow(const Statement& stmt) const {
+Notification NotificationRepository::MapRow(const Statement& stmt) {
   Notification n;
   n.id = stmt.ColumnInt64(0);
   n.user_id = stmt.ColumnInt64(1);
@@ -1197,19 +1201,20 @@ Notification NotificationRepository::MapRow(const Statement& stmt) const {
   return n;
 }
 
-ServiceResult<int64_t> NotificationRepository::Insert(const Notification& n) {
+ServiceResult<int64_t> NotificationRepository::Insert(
+    const Notification& notification) {
   Statement stmt(db_->Handle(),
                  "INSERT INTO notifications(user_id, type, content, is_read, "
                  "created_at, expire_at) VALUES(?, ?, ?, ?, ?, ?);");
   if (!stmt.Valid()) {
     return ServiceResult<int64_t>::Failure(stmt.LastError());
   }
-  stmt.BindInt64(1, n.user_id);
-  stmt.BindText(2, n.type);
-  stmt.BindText(3, n.content);
-  stmt.BindInt(4, n.is_read ? 1 : 0);
-  stmt.BindInt64(5, n.created_at);
-  stmt.BindInt64(6, n.expire_at);
+  stmt.BindInt64(1, notification.user_id);
+  stmt.BindText(2, notification.type);
+  stmt.BindText(3, notification.content);
+  stmt.BindInt(4, notification.is_read ? 1 : 0);
+  stmt.BindInt64(5, notification.created_at);
+  stmt.BindInt64(6, notification.expire_at);
   if (stmt.Step() != SQLITE_DONE) {
     return ServiceResult<int64_t>::Failure(stmt.LastError());
   }

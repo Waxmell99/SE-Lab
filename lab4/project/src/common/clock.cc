@@ -36,11 +36,15 @@ std::string FormatTimestamp(int64_t epoch_seconds) {
   const std::time_t raw_time = static_cast<std::time_t>(epoch_seconds);
   std::tm local_tm{};
 #if defined(_WIN32)
-  localtime_s(&local_tm, &raw_time);
+  if (localtime_s(&local_tm, &raw_time) != 0) {
+    return "-";
+  }
 #else
-  localtime_r(&raw_time, &local_tm);
+  if (localtime_r(&raw_time, &local_tm) == nullptr) {
+    return "-";
+  }
 #endif
-  char buffer[32];
+  char buffer[64];
   std::snprintf(buffer, sizeof(buffer), "%04d-%02d-%02d %02d:%02d:%02d",
                 local_tm.tm_year + 1900, local_tm.tm_mon + 1, local_tm.tm_mday,
                 local_tm.tm_hour, local_tm.tm_min, local_tm.tm_sec);

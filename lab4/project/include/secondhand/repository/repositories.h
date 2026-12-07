@@ -78,7 +78,7 @@ class GoodsRepository {
   SearchPage Search(const GoodsQuery& query) const;
 
  private:
-  Goods MapRow(const Statement& stmt) const;
+  static Goods MapRow(const Statement& stmt);
   Database* db_;
 };
 
@@ -110,7 +110,7 @@ class ReservationRepository {
   bool Mark48hReminderSent(int64_t reservation_id);
 
  private:
-  Reservation MapRow(const Statement& stmt) const;
+  static Reservation MapRow(const Statement& stmt);
   Database* db_;
 };
 
@@ -130,7 +130,7 @@ class ReportRepository {
                      const std::string& result);
 
  private:
-  Report MapRow(const Statement& stmt) const;
+  static Report MapRow(const Statement& stmt);
   Database* db_;
 };
 
@@ -145,7 +145,7 @@ class PenaltyRepository {
   bool MarkRevoked(int64_t penalty_id, int64_t revoked_at);
 
  private:
-  Penalty MapRow(const Statement& stmt) const;
+  static Penalty MapRow(const Statement& stmt);
   Database* db_;
 };
 
@@ -165,7 +165,7 @@ class AppealRepository {
                     int64_t reviewed_at);
 
  private:
-  Appeal MapRow(const Statement& stmt) const;
+  static Appeal MapRow(const Statement& stmt);
   Database* db_;
 };
 
@@ -181,7 +181,7 @@ class LogRepository {
   bool MarkRevoked(int64_t log_id, int64_t revoked_at);
 
  private:
-  OperationLog MapRow(const Statement& stmt) const;
+  static OperationLog MapRow(const Statement& stmt);
   Database* db_;
 };
 
@@ -196,7 +196,7 @@ class NotificationRepository {
   bool MarkAllRead(int64_t user_id);
 
  private:
-  Notification MapRow(const Statement& stmt) const;
+  static Notification MapRow(const Statement& stmt);
   Database* db_;
 };
 

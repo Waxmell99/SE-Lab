@@ -1,6 +1,7 @@
 // Copyright 2026 SE-Lab Second-Hand Trading System
 #include "secondhand/service/goods_service.h"
 
+#include <cmath>
 #include <cstdio>
 #include <string>
 #include <vector>
@@ -53,8 +54,8 @@ ServiceResult<Goods> GoodsService::CreateGoods(
   if (title.empty() || description.empty()) {
     return ServiceResult<Goods>::Failure("商品标题和描述不能为空");
   }
-  if (price <= 0.0) {
-    return ServiceResult<Goods>::Failure("商品价格必须大于 0");
+  if (!std::isfinite(price) || price <= 0.0) {
+    return ServiceResult<Goods>::Failure("商品价格必须为大于 0 的有效数值");
   }
   auto cat_check = category_service_->ValidateBindableLeafCategory(category_id);
   if (!cat_check.ok) {
@@ -188,8 +189,9 @@ ServiceResult<Goods> GoodsService::ModifyGoods(
     return ServiceResult<Goods>::Failure(
         "当前状态（" + ToDisplayString(existing->status) + "）不允许修改商品");
   }
-  if (title.empty() || description.empty() || new_price <= 0.0) {
-    return ServiceResult<Goods>::Failure("标题、描述不能为空且价格须大于 0");
+  if (title.empty() || description.empty() || !std::isfinite(new_price) ||
+      new_price <= 0.0) {
+    return ServiceResult<Goods>::Failure("标题、描述不能为空且价格须为大于 0 的有效数值");
   }
   auto cat_check = category_service_->ValidateBindableLeafCategory(category_id);
   if (!cat_check.ok) {

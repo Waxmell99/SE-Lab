@@ -1,0 +1,6 @@
+[PASS] Crash sample id_000000,sig_06,src_000002,time_830,execs_775,op_havoc,rep_4 exited cleanly with code 0
+[PASS] Crash sample id_000001,sig_11,src_000002,time_2685,execs_2835,op_havoc,rep_1 exited cleanly with code 0
+[PASS] Crash sample id_000002,sig_11,src_000002,time_6084,execs_7348,op_havoc,rep_3 exited cleanly with code 0
+[PASS] Crash sample id_000003,sig_11,src_000002,time_7170,execs_8842,op_havoc,rep_1 exited cleanly with code 0
+[PASS] Crash sample id_000004,sig_11,src_000002,time_8870,execs_11029,op_havoc,rep_1 exited cleanly with code 0
+[PASS] Crash sample id_000005,sig_11,src_000002,time_16907,execs_22048,op_havoc,rep_2 exited cleanly with code 0

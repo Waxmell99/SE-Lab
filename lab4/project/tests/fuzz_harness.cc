@@ -9,6 +9,7 @@
 #include <memory>
 #include <sstream>
 #include <string>
+#include <utility>
 
 #include "secondhand/common/clock.h"
 #include "secondhand/common/security.h"
