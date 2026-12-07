@@ -16,3 +16,12 @@
 /lab3/实验报告.md
 /lab3/code/README.md
 /lab4/实验四：软件分析、测试与修复.pdf
+/lab4/实验报告.md
+/lab4/实验报告.pdf
+/lab4/*.zip
+/lab4/*.png
+/lab4/project/build*/
+/lab4/project/backups/
+/lab4/project/*.db
+/lab4/project/*.db-*
+/lab4/project/imgui.ini
