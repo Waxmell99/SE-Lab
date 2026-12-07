@@ -1,0 +1,62 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c
+Converting
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 21 column 1
+Generating GOTO Program
+GOTO program creation time: 0.278s
+GOTO program processing time: 0.004s
+Starting Bounded Model Checking
+Unwinding loop 29 iteration 1   file /esbmc-vfs/libc/library/string.c line 136 column 3 function strncmp
+Unwinding loop 29 iteration 2   file /esbmc-vfs/libc/library/string.c line 136 column 3 function strncmp
+Unwinding loop 29 iteration 3   file /esbmc-vfs/libc/library/string.c line 136 column 3 function strncmp
+Unwinding loop 29 iteration 4   file /esbmc-vfs/libc/library/string.c line 136 column 3 function strncmp
+Unwinding loop 29 iteration 5   file /esbmc-vfs/libc/library/string.c line 136 column 3 function strncmp
+Symex completed in: 0.009s (77 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 62 assignments)
+Generated 32 VCC(s), 5 remaining after simplification (15 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.002s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+Building error trace
+
+[Counterexample]
+
+
+State 2 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 34 column 3 function model_parse_batch_packet thread 0
+----------------------------------------------------
+  work_buf = &dynamic_1_array[0]
+
+State 6 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 64 column 3 function model_parse_batch_packet thread 0
+----------------------------------------------------
+Violated property:
+  file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 64 column 3 function model_parse_batch_packet
+  dereference failure: invalidated dynamic object freed
+  CWE: CWE-415, CWE-416, CWE-590, CWE-761, CWE-825
+
+
+** Results:
+/mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c, function model_parse_batch_packet
+  PASSED       [model_parse_batch_packet.free-non-zero-offset.1]              line  42  Operand of free must have zero pointer offset
+  NOT CHECKED  [model_parse_batch_packet.invalidated-dynamic-object-freed.1]  line  42  dereference failure: invalidated dynamic object freed
+  PASSED       [model_parse_batch_packet.free-non-zero-offset.2]              line  64  Operand of free must have zero pointer offset
+  FAILED       [model_parse_batch_packet.invalidated-dynamic-object-freed.2]  line  64  dereference failure: invalidated dynamic object freed
+/mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c, function verify_double_free
+  NOT CHECKED  [verify_double_free.memory-leak.1]                             line  73  dereference failure: forgotten memory: dynamic_1_array
+/esbmc-vfs/libc/library/string.c, function memcpy
+  NOT CHECKED  [memcpy.null-pointer-dereference.1]                            line 343  dereference failure: NULL pointer on DST
+  PASSED       [memcpy.null-pointer-dereference.2]                            line 343  dereference failure: NULL pointer on SRC
+  NOT CHECKED  [memcpy.invalidated-dynamic-object.1]                          line 343  dereference failure: invalidated dynamic object
+/esbmc-vfs/libc/library/string.c, function strncmp
+  PASSED       [strncmp.assertion.1]                                          line 138  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [strncmp.array-bounds-violated.1]                              line 138  dereference failure: array bounds violated
+  PASSED       [strncmp.assertion.2]                                          line 139  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [strncmp.array-bounds-violated.2]                              line 139  dereference failure: array bounds violated
+
+** 1 of 12 properties failed, 7 passed, 4 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+
+VERIFICATION FAILED
+ESBMC version 8.8.0 64-bit x86_64 linux

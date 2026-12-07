@@ -1,0 +1,59 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c
+Converting
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 21 column 1
+Generating GOTO Program
+GOTO program creation time: 0.168s
+GOTO program processing time: 0.004s
+Starting Bounded Model Checking
+Symex completed in: 0.000s (35 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 19 assignments)
+Generated 3 VCC(s), 3 remaining after simplification (18 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.009s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 163 column 3 function verify_search_pagination_overflow thread 0
+----------------------------------------------------
+  p = 1073741825 (01000000 00000000 00000000 00000001)
+
+State 2 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 164 column 3 function verify_search_pagination_overflow thread 0
+----------------------------------------------------
+  ps = 65 (00000000 00000000 00000000 01000001)
+
+State 5 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 155 column 3 function model_compute_search_offset thread 0
+----------------------------------------------------
+  page = 1073741825 (01000000 00000000 00000000 00000001)
+
+State 8 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 156 column 3 function model_compute_search_offset thread 0
+----------------------------------------------------
+  page_size = 65 (00000000 00000000 00000000 01000001)
+
+State 10 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 158 column 3 function model_compute_search_offset thread 0
+----------------------------------------------------
+Violated property:
+  file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 158 column 3 function model_compute_search_offset
+  arithmetic overflow on mul
+  CWE: CWE-190, CWE-191
+  !overflow("*", page - 1, page_size)
+
+
+** Results:
+/mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c, function model_compute_search_offset
+  FAILED       [model_compute_search_offset.arithmetic-overflow.1]  line 158  arithmetic overflow on mul
+  NOT CHECKED  [model_compute_search_offset.arithmetic-overflow.2]  line 158  arithmetic overflow on sub
+/mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c, function verify_search_pagination_overflow
+  NOT CHECKED  [verify_search_pagination_overflow.assertion.1]      line 168  assertion offset >= 0
+
+** 1 of 3 properties failed, 2 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+
+VERIFICATION FAILED
+ESBMC version 8.8.0 64-bit x86_64 linux

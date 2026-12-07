@@ -1,0 +1,37 @@
+{
+    "1": {
+        "CWE": "CWE-401",
+        "name": "MemoryLeakOnEarlyReturn",
+        "File": "src/service/platform_service.cc",
+        "Line": "165",
+        "At": "if (!ofs.is_open()) { return ServiceResult<std::string>::Failure(\"无法写入报表文件：\" + output_path); }"
+    },
+    "2": {
+        "CWE": "CWE-415",
+        "name": "DoubleFreeOnAbortFrame",
+        "File": "src/common/security.cc",
+        "Line": "248",
+        "At": "if (raw_packet.rfind(\"ABORT:\", 0) == 0) { std::free(work_buf); pkt.valid = false; }"
+    },
+    "3": {
+        "CWE": "CWE-121",
+        "name": "StackBufferOverflowInTagCopy",
+        "File": "src/common/security.cc",
+        "Line": "257",
+        "At": "std::memcpy(tag_buf, work_buf + tag_start, tag_len); tag_buf[tag_len] = '\\0';"
+    },
+    "4": {
+        "CWE": "CWE-476",
+        "name": "NullPointerDereferenceBeforeCheck",
+        "File": "src/service/reservation_service.cc",
+        "Line": "572",
+        "At": "const bool is_admin = (viewer->role == UserRole::kAdmin);"
+    },
+    "5": {
+        "CWE": "CWE-20",
+        "name": "ImproperFloatingPointNaNPriceValidation",
+        "File": "src/service/goods_service.cc",
+        "Line": "56",
+        "At": "if (price <= 0.0) { return ServiceResult<Goods>::Failure(\"商品价格必须大于 0\"); }"
+    }
+}

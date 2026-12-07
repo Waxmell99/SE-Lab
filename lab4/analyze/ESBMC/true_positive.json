@@ -1,0 +1,37 @@
+{
+    "1": {
+        "CWE": "CWE-415",
+        "name": "invalidated-dynamic-object-freed (DoubleFree)",
+        "File": "src/common/security.cc",
+        "Line": "265",
+        "At": "std::free(work_buf);"
+    },
+    "2": {
+        "CWE": "CWE-121",
+        "name": "array-bounds-violated (StackBufferOverflow)",
+        "File": "src/common/security.cc",
+        "Line": "258",
+        "At": "tag_buf[tag_len] = '\\0';"
+    },
+    "3": {
+        "CWE": "CWE-401",
+        "name": "memory-leak (ForgottenDynamicMemory)",
+        "File": "src/service/platform_service.cc",
+        "Line": "165",
+        "At": "return ServiceResult<std::string>::Failure(\"无法写入报表文件：\" + output_path);"
+    },
+    "4": {
+        "CWE": "CWE-476",
+        "name": "null-pointer-dereference",
+        "File": "src/service/reservation_service.cc",
+        "Line": "572",
+        "At": "const bool is_admin = (viewer->role == UserRole::kAdmin);"
+    },
+    "5": {
+        "CWE": "CWE-190",
+        "name": "arithmetic-overflow-on-mul",
+        "File": "src/repository/repositories.cc",
+        "Line": "568",
+        "At": "stmt.BindInt(col++, (page.page - 1) * page.page_size);"
+    }
+}

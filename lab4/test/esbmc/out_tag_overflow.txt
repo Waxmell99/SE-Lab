@@ -1,0 +1,277 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c
+Converting
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 21 column 1
+Generating GOTO Program
+GOTO program creation time: 0.163s
+GOTO program processing time: 0.004s
+Starting Bounded Model Checking
+Unwinding loop 56 iteration 1   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 2   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 3   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 4   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 5   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 6   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 7   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 8   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 9   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 10   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 11   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 12   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 13   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 14   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 15   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 16   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 17   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 18   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 19   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 20   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 21   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 22   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 23   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 24   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 25   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 26   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 27   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 56 iteration 28   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 83 column 3 function verify_tag_overflow
+Unwinding loop 29 iteration 1   file /esbmc-vfs/libc/library/string.c line 136 column 3 function strncmp
+Unwinding loop 29 iteration 2   file /esbmc-vfs/libc/library/string.c line 136 column 3 function strncmp
+Unwinding loop 29 iteration 3   file /esbmc-vfs/libc/library/string.c line 136 column 3 function strncmp
+Unwinding loop 18 iteration 1   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 2   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 3   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 4   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 5   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 6   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 7   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 8   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 9   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 10   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 11   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 12   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 13   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 14   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 15   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 16   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 17   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 18   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 19   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 20   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 21   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 22   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 23   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 24   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 25   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 26   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 27   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 18 iteration 28   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 46 column 5 function model_parse_batch_packet
+Unwinding loop 19 iteration 1   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 2   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 3   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 4   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 5   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 6   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 7   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 8   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 9   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 10   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 11   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 12   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 13   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 14   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 15   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 16   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 17   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 18   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 19   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 20   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 21   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 22   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 23   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 24   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 25   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 26   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 27   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Unwinding loop 19 iteration 28   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 56 column 7 function model_parse_batch_packet
+Symex completed in: 0.075s (578 assignments)
+Caching time: 0.001s (removed 0 assertions)
+Slicing time: 0.002s (removed 331 assignments)
+Generated 337 VCC(s), 121 remaining after simplification (247 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.003s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.013s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 76 column 3 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+
+State 2 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 81 column 3 function verify_tag_overflow thread 0
+----------------------------------------------------
+  tag_len = 24 (00000000 00000000 00000000 00011000)
+
+State 4 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[4] = 65 (01000001)
+
+State 5 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[5] = 65 (01000001)
+
+State 6 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[6] = 65 (01000001)
+
+State 7 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[7] = 65 (01000001)
+
+State 8 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[8] = 65 (01000001)
+
+State 9 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[9] = 65 (01000001)
+
+State 10 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[10] = 65 (01000001)
+
+State 11 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[11] = 65 (01000001)
+
+State 12 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[12] = 65 (01000001)
+
+State 13 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[13] = 65 (01000001)
+
+State 14 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[14] = 65 (01000001)
+
+State 15 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[15] = 65 (01000001)
+
+State 16 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[16] = 65 (01000001)
+
+State 17 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[17] = 65 (01000001)
+
+State 18 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[18] = 65 (01000001)
+
+State 19 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[19] = 65 (01000001)
+
+State 20 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[20] = 65 (01000001)
+
+State 21 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[21] = 65 (01000001)
+
+State 22 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[22] = 65 (01000001)
+
+State 23 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[23] = 65 (01000001)
+
+State 24 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[24] = 65 (01000001)
+
+State 25 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[25] = 65 (01000001)
+
+State 26 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[26] = 65 (01000001)
+
+State 27 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[27] = 65 (01000001)
+
+State 28 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[28] = 124 (01111100)
+
+State 29 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[29] = 124 (01111100)
+
+State 30 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[30] = 124 (01111100)
+
+State 31 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 84 column 5 function verify_tag_overflow thread 0
+----------------------------------------------------
+  input[31] = 124 (01111100)
+
+State 32 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 34 column 3 function model_parse_batch_packet thread 0
+----------------------------------------------------
+  work_buf = &dynamic_1_array[0]
+
+State 35 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 53 column 7 function model_parse_batch_packet thread 0
+----------------------------------------------------
+  tag_len = 24 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011000)
+
+State 133 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 59 column 7 function model_parse_batch_packet thread 0
+----------------------------------------------------
+Violated property:
+  file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 59 column 7 function model_parse_batch_packet
+  array bounds violated: array `tag_buf' upper bound
+  CWE: CWE-121, CWE-125, CWE-129, CWE-131, CWE-193, CWE-787
+  (signed long int)tag_len < 24
+
+
+** Results:
+/mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c, function model_parse_batch_packet
+  PASSED       [model_parse_batch_packet.assertion.1]                         line  47  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [model_parse_batch_packet.array-bounds-violated.1]             line  47  dereference failure: array bounds violated
+  PASSED       [model_parse_batch_packet.array-bounds-violated.2]             line  57  array bounds violated: array `tag_buf' lower bound
+  PASSED       [model_parse_batch_packet.array-bounds-violated.3]             line  57  array bounds violated: array `tag_buf' upper bound
+  PASSED       [model_parse_batch_packet.assertion.2]                         line  57  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [model_parse_batch_packet.null-pointer-dereference.1]          line  57  dereference failure: NULL pointer
+  NOT CHECKED  [model_parse_batch_packet.heap-array-bounds-violated.1]        line  57  dereference failure: array bounds violated: heap object
+  NOT CHECKED  [model_parse_batch_packet.invalidated-dynamic-object.1]        line  57  dereference failure: invalidated dynamic object
+  NOT CHECKED  [model_parse_batch_packet.array-bounds-violated.4]             line  59  array bounds violated: array `tag_buf' lower bound
+  FAILED       [model_parse_batch_packet.array-bounds-violated.5]             line  59  array bounds violated: array `tag_buf' upper bound
+  PASSED       [model_parse_batch_packet.free-non-zero-offset.1]              line  64  Operand of free must have zero pointer offset
+  NOT CHECKED  [model_parse_batch_packet.invalidated-dynamic-object-freed.1]  line  64  dereference failure: invalidated dynamic object freed
+/mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c, function verify_tag_overflow
+  PASSED       [verify_tag_overflow.array-bounds-violated.1]                  line  84  array bounds violated: array `input' upper bound
+/esbmc-vfs/libc/library/string.c, function memcpy
+  NOT CHECKED  [memcpy.null-pointer-dereference.1]                            line 343  dereference failure: NULL pointer on DST
+  PASSED       [memcpy.null-pointer-dereference.2]                            line 343  dereference failure: NULL pointer on SRC
+  NOT CHECKED  [memcpy.invalidated-dynamic-object.1]                          line 343  dereference failure: invalidated dynamic object
+/esbmc-vfs/libc/library/string.c, function strncmp
+  PASSED       [strncmp.assertion.1]                                          line 138  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [strncmp.array-bounds-violated.1]                              line 138  dereference failure: array bounds violated
+  PASSED       [strncmp.assertion.2]                                          line 139  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [strncmp.array-bounds-violated.2]                              line 139  dereference failure: array bounds violated
+
+** 1 of 20 properties failed, 12 passed, 7 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+
+VERIFICATION FAILED
+ESBMC version 8.8.0 64-bit x86_64 linux

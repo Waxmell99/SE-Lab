@@ -1,0 +1,16 @@
+{
+    "1": {
+        "CWE": "CWE-89",
+        "name": "SqlInjectionInDynamicWhereClause",
+        "File": "src/repository/repositories.cc",
+        "Line": "540",
+        "At": "Statement count_stmt(db_->Handle(), \"SELECT COUNT(*) FROM goods g\" + where.str() + \";\");"
+    },
+    "2": {
+        "CWE": "CWE-667",
+        "name": "MissingTransactionRollbackOnEarlyReturn",
+        "File": "src/service/reservation_service.cc",
+        "Line": "98",
+        "At": "if (!latest.has_value()) { return ServiceResult<Reservation>::Failure(\"商品不存在\"); }"
+    }
+}

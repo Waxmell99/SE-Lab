@@ -1,0 +1,16 @@
+{
+    "1": {
+        "CWE": "CWE-834",
+        "name": "unwinding-assertion-loop",
+        "File": "src/common/security.cc",
+        "Line": "92",
+        "At": "for (int i = 0; i < 64; ++i) {"
+    },
+    "2": {
+        "CWE": "CWE-476",
+        "name": "null-pointer-dereference (ModularOverApproximation)",
+        "File": "src/service/reservation_service.cc",
+        "Line": "560",
+        "At": "auto goods_opt = goods_repo_->FindById(goods_id);"
+    }
+}

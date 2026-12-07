@@ -1,0 +1,37 @@
+{
+    "1": {
+        "CWE": "CWE-401",
+        "name": "memleak",
+        "File": "src/service/platform_service.cc",
+        "Line": "165",
+        "At": "return ServiceResult<std::string>::Failure(\"无法写入报表文件：\" + output_path);"
+    },
+    "2": {
+        "CWE": "CWE-476",
+        "name": "nullPointerRedundantCheck",
+        "File": "src/service/reservation_service.cc",
+        "Line": "572",
+        "At": "const bool is_admin = (viewer->role == UserRole::kAdmin);"
+    },
+    "3": {
+        "CWE": "CWE-628",
+        "name": "funcArgNamesDifferent",
+        "File": "src/repository/repositories.cc",
+        "Line": "603",
+        "At": "ServiceResult<int64_t> ReservationRepository::Insert(const Reservation& r) {"
+    },
+    "4": {
+        "CWE": "CWE-398",
+        "name": "functionStatic",
+        "File": "include/secondhand/repository/repositories.h",
+        "Line": "81",
+        "At": "Goods MapRow(const Statement& stmt) const;"
+    },
+    "5": {
+        "CWE": "CWE-398",
+        "name": "useStlAlgorithm",
+        "File": "src/service/category_service.cc",
+        "Line": "119",
+        "At": "leaves.push_back(c);"
+    }
+}

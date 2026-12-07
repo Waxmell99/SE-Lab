@@ -1,0 +1,54 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c
+Converting
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 21 column 1
+Generating GOTO Program
+GOTO program creation time: 0.197s
+GOTO program processing time: 0.004s
+Starting Bounded Model Checking
+Symex completed in: 0.001s (29 assignments)
+Caching time: 0.000s (removed 1 assertions)
+Slicing time: 0.000s (removed 23 assignments)
+Generated 16 VCC(s), 2 remaining after simplification (5 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 211 column 3 function verify_fp_isolated_di_pointer thread 0
+----------------------------------------------------
+  svc = { .goods_repo_handle={ .pointer_object=nil, .pointer_offset=nil }, .reservation_repo_handle={ .pointer_object=nil, .pointer_offset=nil } }
+
+State 2 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 212 column 3 function verify_fp_isolated_di_pointer thread 0
+----------------------------------------------------
+  svc.goods_repo_handle = { .goods_repo_handle=0, .reservation_repo_handle={ .pointer_object=nil, .pointer_offset=nil } }
+
+State 4 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 206 column 3 function fp_can_view_seller_phone_isolated thread 0
+----------------------------------------------------
+Violated property:
+  file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 206 column 3 function fp_can_view_seller_phone_isolated
+  dereference failure: NULL pointer
+  CWE: CWE-476
+
+
+** Results:
+/mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c, function fp_can_view_seller_phone_isolated
+  PASSED       [fp_can_view_seller_phone_isolated.object-out-of-bounds.1]      line 198  dereference failure: Access to object out of bounds
+  PASSED       [fp_can_view_seller_phone_isolated.assertion.1]                 line 198  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [fp_can_view_seller_phone_isolated.object-out-of-bounds.2]      line 201  dereference failure: Access to object out of bounds
+  PASSED       [fp_can_view_seller_phone_isolated.assertion.2]                 line 201  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [fp_can_view_seller_phone_isolated.object-out-of-bounds.3]      line 206  dereference failure: Access to object out of bounds
+  PASSED       [fp_can_view_seller_phone_isolated.assertion.3]                 line 206  dereference failure: Incorrect alignment when accessing data object
+  FAILED       [fp_can_view_seller_phone_isolated.null-pointer-dereference.1]  line 206  dereference failure: NULL pointer
+  PASSED       [fp_can_view_seller_phone_isolated.object-out-of-bounds.4]      line 207  dereference failure: Access to object out of bounds
+  PASSED       [fp_can_view_seller_phone_isolated.assertion.4]                 line 207  dereference failure: Incorrect alignment when accessing data object
+
+** 1 of 9 properties failed, 8 passed
+
+VERIFICATION FAILED
+ESBMC version 8.8.0 64-bit x86_64 linux

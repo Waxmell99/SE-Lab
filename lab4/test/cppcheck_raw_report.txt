@@ -1,0 +1,191 @@
+Checking src/common/clock.cc ...
+include/secondhand/common/clock.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/common/clock.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/clock.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <chrono> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/clock.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <cstdio> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/clock.cc:6: [information] (missingIncludeSystem, CWE-0) Include file: <ctime> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/clock.cc:7: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+Checking src/common/clock.cc: _WIN32...
+1/20 files checked 0% done
+Checking src/common/security.cc ...
+include/secondhand/common/security.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/common/security.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/security.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <algorithm> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/security.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <array> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/security.cc:6: [information] (missingIncludeSystem, CWE-0) Include file: <cctype> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/security.cc:7: [information] (missingIncludeSystem, CWE-0) Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/security.cc:8: [information] (missingIncludeSystem, CWE-0) Include file: <cstdio> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/security.cc:9: [information] (missingIncludeSystem, CWE-0) Include file: <cstdlib> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/security.cc:10: [information] (missingIncludeSystem, CWE-0) Include file: <cstring> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/security.cc:11: [information] (missingIncludeSystem, CWE-0) Include file: <random> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/security.cc:12: [information] (missingIncludeSystem, CWE-0) Include file: <sstream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/security.cc:13: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/common/security.cc:14: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+2/20 files checked 3% done
+Checking src/domain/entities.cc ...
+include/secondhand/domain/entities.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/domain/entities.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <map> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/domain/entities.h:7: [information] (missingIncludeSystem, CWE-0) Include file: <optional> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/domain/entities.h:8: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/domain/entities.h:9: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/domain/enums.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/domain/entities.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+3/20 files checked 4% done
+Checking src/domain/enums.cc ...
+src/domain/enums.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+4/20 files checked 6% done
+Checking src/domain/goods_state_machine.cc ...
+include/secondhand/domain/goods_state_machine.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <optional> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/domain/goods_state_machine.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+5/20 files checked 8% done
+Checking src/gui/admin_view.cc ...
+src/gui/admin_view.cc:2: [information] (missingIncludeSystem, CWE-0) Include file: <cinttypes> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/gui/admin_view.cc:3: [information] (missingIncludeSystem, CWE-0) Include file: <cstdio> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/gui/admin_view.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/gui/admin_view.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/gui/app_gui.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/gui/app_gui.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <optional> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/gui/app_gui.h:7: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/gui/app_gui.h:9: [information] (missingInclude, CWE-0) Include file: "imgui/imgui.h" not found.
+include/secondhand/service/app_context.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <memory> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/app_context.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/repository/database.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <sqlite3.h> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/repository/database.h:7: [information] (missingIncludeSystem, CWE-0) Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/repository/database.h:8: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/repository/repositories.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/repository/repositories.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <optional> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/repository/repositories.h:7: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/repository/repositories.h:8: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/auth_service.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/auth_service.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <map> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/auth_service.h:7: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/auth_service.h:8: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/platform_service.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/platform_service.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <functional> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/platform_service.h:7: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/platform_service.h:8: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/category_service.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/category_service.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/category_service.h:7: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/goods_service.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/goods_service.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/goods_service.h:7: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/governance_service.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/governance_service.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/governance_service.h:7: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/reservation_service.h:5: [information] (missingIncludeSystem, CWE-0) Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/reservation_service.h:6: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/reservation_service.h:7: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+6/20 files checked 17% done
+Checking src/gui/app_gui.cc ...
+src/gui/app_gui.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+7/20 files checked 17% done
+Checking src/gui/auth_view.cc ...
+src/gui/auth_view.cc:2: [information] (missingIncludeSystem, CWE-0) Include file: <cstdio> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+8/20 files checked 19% done
+Checking src/gui/buyer_seller_view.cc ...
+src/gui/buyer_seller_view.cc:2: [information] (missingIncludeSystem, CWE-0) Include file: <cinttypes> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/gui/buyer_seller_view.cc:3: [information] (missingIncludeSystem, CWE-0) Include file: <cstdio> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/gui/buyer_seller_view.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/gui/buyer_seller_view.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+9/20 files checked 32% done
+Checking src/gui/theme_and_widgets.cc ...
+10/20 files checked 34% done
+Checking src/main.cc ...
+src/main.cc:3: [information] (missingIncludeSystem, CWE-0) Include file: <d3d11.h> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/main.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <tchar.h> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/main.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <windows.h> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/main.cc:7: [information] (missingIncludeSystem, CWE-0) Include file: <cstdio> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/main.cc:8: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/main.cc:10: [information] (missingInclude, CWE-0) Include file: "imgui/backends/imgui_impl_dx11.h" not found.
+src/main.cc:11: [information] (missingInclude, CWE-0) Include file: "imgui/backends/imgui_impl_win32.h" not found.
+src/main.cc:12: [information] (missingInclude, CWE-0) Include file: "imgui/imgui.h" not found.
+11/20 files checked 37% done
+Checking src/repository/database.cc ...
+src/repository/database.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+12/20 files checked 40% done
+Checking src/repository/repositories.cc ...
+src/repository/repositories.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <sstream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/repository/repositories.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/repository/repositories.cc:6: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/repository/repositories.h:81: [performance] (functionStatic, CWE-398) Technically the member function 'secondhand::GoodsRepository::MapRow' can be static (but you may consider moving to unnamed namespace).
+include/secondhand/repository/repositories.h:113: [performance] (functionStatic, CWE-398) Technically the member function 'secondhand::ReservationRepository::MapRow' can be static (but you may consider moving to unnamed namespace).
+include/secondhand/repository/repositories.h:133: [performance] (functionStatic, CWE-398) Technically the member function 'secondhand::ReportRepository::MapRow' can be static (but you may consider moving to unnamed namespace).
+include/secondhand/repository/repositories.h:148: [performance] (functionStatic, CWE-398) Technically the member function 'secondhand::PenaltyRepository::MapRow' can be static (but you may consider moving to unnamed namespace).
+include/secondhand/repository/repositories.h:168: [performance] (functionStatic, CWE-398) Technically the member function 'secondhand::AppealRepository::MapRow' can be static (but you may consider moving to unnamed namespace).
+include/secondhand/repository/repositories.h:184: [performance] (functionStatic, CWE-398) Technically the member function 'secondhand::LogRepository::MapRow' can be static (but you may consider moving to unnamed namespace).
+include/secondhand/repository/repositories.h:199: [performance] (functionStatic, CWE-398) Technically the member function 'secondhand::NotificationRepository::MapRow' can be static (but you may consider moving to unnamed namespace).
+src/repository/repositories.cc:603: [style] (funcArgNamesDifferent, CWE-628) Function 'Insert' argument 1 names different: declaration 'reservation' definition 'r'.
+src/repository/repositories.cc:1200: [style] (funcArgNamesDifferent, CWE-628) Function 'Insert' argument 1 names different: declaration 'notification' definition 'n'.
+13/20 files checked 58% done
+Checking src/service/app_context.cc ...
+src/service/app_context.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <memory> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/app_context.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/app_context.cc:6: [information] (missingIncludeSystem, CWE-0) Include file: <utility> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+14/20 files checked 61% done
+Checking src/service/auth_service.cc ...
+src/service/auth_service.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <cstdio> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/auth_service.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <random> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/auth_service.cc:6: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/auth_service.cc:7: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+15/20 files checked 66% done
+Checking src/service/category_service.cc ...
+src/service/category_service.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/category_service.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/category_service.cc:119: [style] (useStlAlgorithm, CWE-398) Consider using std::copy_if algorithm instead of a raw loop.
+16/20 files checked 68% done
+Checking src/service/goods_service.cc ...
+src/service/goods_service.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <cstdio> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/goods_service.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/goods_service.cc:6: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+17/20 files checked 72% done
+Checking src/service/governance_service.cc ...
+src/service/governance_service.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/governance_service.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+18/20 files checked 83% done
+Checking src/service/platform_service.cc ...
+src/service/platform_service.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <algorithm> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/platform_service.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <cstdio> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/platform_service.cc:6: [information] (missingIncludeSystem, CWE-0) Include file: <filesystem> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/platform_service.cc:7: [information] (missingIncludeSystem, CWE-0) Include file: <fstream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/platform_service.cc:8: [information] (missingIncludeSystem, CWE-0) Include file: <set> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/platform_service.cc:9: [information] (missingIncludeSystem, CWE-0) Include file: <sstream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/platform_service.cc:10: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/platform_service.cc:11: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+include/secondhand/service/platform_service.h:136: [style] (functionConst, CWE-398) Technically the member function 'secondhand::BackupService::PurgeExpiredBackups' can be const.
+src/service/platform_service.cc:165: [error] (memleak, CWE-401) Memory leak: header_buf
+19/20 files checked 90% done
+Checking src/service/reservation_service.cc ...
+src/service/reservation_service.cc:4: [information] (missingIncludeSystem, CWE-0) Include file: <cstdio> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/reservation_service.cc:5: [information] (missingIncludeSystem, CWE-0) Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/reservation_service.cc:6: [information] (missingIncludeSystem, CWE-0) Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+src/service/reservation_service.cc:572: [warning] (nullPointerRedundantCheck, CWE-476) Either the condition 'viewer==nullptr' is redundant or there is possible null pointer dereference: viewer.
+20/20 files checked 100% done
+include/secondhand/service/app_context.h:30: [style] (unusedFunction, CWE-561) The function 'clock' is never used.
+include/secondhand/service/app_context.h:31: [style] (unusedFunction, CWE-561) The function 'db' is never used.
+include/secondhand/service/app_context.h:33: [style] (unusedFunction, CWE-561) The function 'user_repo' is never used.
+include/secondhand/service/app_context.h:34: [style] (unusedFunction, CWE-561) The function 'category_repo' is never used.
+include/secondhand/service/app_context.h:35: [style] (unusedFunction, CWE-561) The function 'goods_repo' is never used.
+include/secondhand/service/app_context.h:36: [style] (unusedFunction, CWE-561) The function 'reservation_repo' is never used.
+include/secondhand/service/app_context.h:37: [style] (unusedFunction, CWE-561) The function 'report_repo' is never used.
+include/secondhand/service/app_context.h:38: [style] (unusedFunction, CWE-561) The function 'penalty_repo' is never used.
+include/secondhand/service/app_context.h:39: [style] (unusedFunction, CWE-561) The function 'appeal_repo' is never used.
+include/secondhand/service/app_context.h:41: [style] (unusedFunction, CWE-561) The function 'notification_repo' is never used.
+include/secondhand/service/app_context.h:48: [style] (unusedFunction, CWE-561) The function 'permission_service' is never used.
+src/common/clock.cc:24: [style] (unusedFunction, CWE-561) The function 'AdvanceSeconds' is never used.
+src/common/clock.cc:28: [style] (unusedFunction, CWE-561) The function 'SetEpochSeconds' is never used.
+src/common/security.cc:233: [style] (unusedFunction, CWE-561) The function 'ParseBatchCommandPacket' is never used.
+src/domain/goods_state_machine.cc:110: [style] (unusedFunction, CWE-561) The function 'CanTransition' is never used.
+src/repository/database.cc:40: [style] (unusedFunction, CWE-561) The function 'IsOpen' is never used.
+src/repository/database.cc:312: [style] (unusedFunction, CWE-561) The function 'BindNull' is never used.
+src/repository/database.cc:337: [style] (unusedFunction, CWE-561) The function 'ColumnIsNull' is never used.
+src/repository/repositories.cc:699: [style] (unusedFunction, CWE-561) The function 'FindByGoods' is never used.
+src/service/auth_service.cc:249: [style] (unusedFunction, CWE-561) The function 'ListAllUsers' is never used.
+src/service/governance_service.cc:636: [style] (unusedFunction, CWE-561) The function 'ListAllPenalties' is never used.
+src/service/governance_service.cc:640: [style] (unusedFunction, CWE-561) The function 'ListPenaltiesByUser' is never used.
+src/service/governance_service.cc:648: [style] (unusedFunction, CWE-561) The function 'ListAppealsByUser' is never used.
+src/service/platform_service.cc:477: [style] (unusedFunction, CWE-561) The function 'PurgeExpiredBackups' is never used.
+src/service/reservation_service.cc:389: [style] (unusedFunction, CWE-561) The function 'ForceCancelByAdmin' is never used.
+src/service/reservation_service.cc:568: [style] (unusedFunction, CWE-561) The function 'FormatSellerContactCard' is never used.
+src/service/reservation_service.cc:595: [style] (unusedFunction, CWE-561) The function 'FindActiveByGoods' is never used.
+nofile:0: [information] (checkersReport, CWE-0) Active checkers: 172/592 (use --checkers-report=<filename> to see details)

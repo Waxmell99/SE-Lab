@@ -1,0 +1,53 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c
+Converting
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 21 column 1
+Generating GOTO Program
+GOTO program creation time: 0.166s
+GOTO program processing time: 0.003s
+Starting Bounded Model Checking
+Unwinding loop 17 iteration 1   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 2   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 3   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 4   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 5   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 6   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 7   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 8   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 9   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 10   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 11   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 12   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 13   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 14   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Unwinding loop 17 iteration 15   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Not unwinding loop 17 iteration 16   file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+Symex completed in: 0.011s (56 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 55 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (1 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop thread 0
+----------------------------------------------------
+Violated property:
+  file /mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c line 180 column 3 function fp_sha256_compression_loop
+  unwinding assertion loop 17
+
+
+** Results:
+/mnt/d/Projects/SE-Lab/lab4/test/esbmc/esbmc_verify.c, function fp_sha256_compression_loop
+  FAILED       [fp_sha256_compression_loop.assertion.1]  line 180  unwinding assertion loop 17
+
+** 1 of 1 properties failed
+
+VERIFICATION FAILED
+ESBMC version 8.8.0 64-bit x86_64 linux
