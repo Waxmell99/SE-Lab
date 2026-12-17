@@ -1,0 +1,787 @@
+openapi: 3.1.1
+info:
+  title: 实验五公共 API 约定（账号与业务记录）
+  version: v0.1
+  description: |
+    五题共用 8 个账号相关操作和 5 个业务记录操作。列表与详情共用 GET /v1/item。
+    GET /v1/ready 返回当前项目。选择本文件 x-project-roles 对应项目的角色设置：
+    每个项目必须支持 admin（业务管理员）和 defaultRole（注册默认角色），两项不得改名或省略；
+    assignableRoles 中的其余角色可选，也可自行定义其他角色。实际可授予的角色以当前项目支持的集合为准。
+    在 PUT /v1/accounts/{accountId}/access 中提交未支持的角色返回 422 INVALID_REQUEST。
+    受保护接口依次验证 Bearer 令牌、检查调用人权限、校验参数并处理请求：令牌无效先返回 401，
+    权限不足先返回 403，不因正文或参数问题提前返回 422。
+    同一请求包含多个独立错误时，须遵守上述顺序及各接口明确规定的优先级。
+    对其余错误，评测不限定先报告哪一项，但状态码和错误码须与所报告的错误对应。
+    带正文的请求使用 UTF-8 JSON。损坏 JSON 或对象中出现重复字段返回 400，
+    缺字段、错误类型和不合规取值返回 422。账号类接口（初始化、注册、登录和权限更新）
+    不接受未声明字段，携带未知字段返回 422；业务记录接口 /v1/item 的正文只强制要求 value，
+    value 之外的可选字段是否接受由实现决定，实现选择拒绝时返回 422。
+    空库启动仅迁移结构，账号由带初始化 Bearer 令牌的 POST /v1/bootstrap 创建。
+    初始账号的显示名为“课程业务管理员”，角色为 admin，状态为 active。保留数据区重启后，原有账号与业务记录可继续使用。
+servers:
+  - url: http://sut:8080
+    description: 课程任务网络内的示例地址，主机名以实际运行档为准。
+
+x-project-roles:
+  # 每个项目必须实现 admin（业务管理员）和 defaultRole（注册默认角色）两项，不得改名或省略
+  # assignableRoles 列出课程约定的角色名。除 admin 与 defaultRole 外，其余角色可选。
+  # 项目可自定义其他角色。自定义角色仍须遵守公共接口的权限限制。
+  ledger:
+    defaultRole: member
+    assignableRoles: [member, admin] # 必须实现：member、admin
+  market:
+    defaultRole: buyer
+    assignableRoles: [buyer, seller, admin] # 必须实现：buyer、admin；可选：seller
+  food:
+    defaultRole: customer
+    assignableRoles: [customer, merchant, courier, admin] # 必须实现：customer、admin；可选：merchant、courier
+  hotel:
+    defaultRole: customer
+    assignableRoles: [customer, hotel_staff, admin] # 必须实现：customer、admin；可选：hotel_staff
+  events:
+    defaultRole: participant
+    assignableRoles: [participant, organizer, checker, admin] # 必须实现：participant、admin；可选：organizer、checker
+
+paths:
+  /v1/ready:
+    get:
+      operationId: getReady
+      summary: 检查服务是否就绪
+      description: 存储和结构可用时返回 200。初始化前 initialized=false，初始管理员创建成功后为 true。
+      security: []
+      responses:
+        '200':
+          description: 服务已就绪，并返回本题标识。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ready'
+              example:
+                ready: true
+                contract: common-v1
+                project: market
+                initialized: false
+        '503':
+          $ref: '#/components/responses/NotReady'
+
+  /v1/bootstrap:
+    post:
+      operationId: bootstrapAdmin
+      summary: 创建唯一的初始业务管理员
+      description: |
+        服务启动时从环境变量 COURSE_BOOTSTRAP_TOKEN 读取初始化令牌，未配置或为空视为缺少令牌。
+        先验证请求中的 Bearer 令牌，再解析正文。必须原子写入管理员及持久化初始化标记。
+        缺少或错误的初始化令牌返回 401 UNAUTHENTICATED；已初始化或数据区已有账号时拒绝，
+        合法并发请求至多一个成功。此令牌只授权本操作，不能当作登录令牌访问其他受保护接口。
+        初始管理员的账号信息未变更时，本操作的成功响应、该管理员登录回执中的 user 与
+        使用该登录令牌查询 GET /v1/me 的响应中，id、username、displayName、role、status 须逐项相同。
+      security:
+        - BootstrapBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '201':
+          description: 初始业务管理员创建成功，登录令牌须通过登录接口取得。
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ActiveAccount'
+                  - properties:
+                      role: {const: admin}
+                      displayName: {const: 课程业务管理员}
+        '400':
+          $ref: '#/components/responses/InvalidJson'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '409':
+          $ref: '#/components/responses/AlreadyInitialized'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/InvalidRequest'
+
+  /v1/accounts:
+    post:
+      operationId: registerAccount
+      summary: 注册普通账号
+      description: |
+        初始化完成后原子创建启用账号。角色取当前项目的 defaultRole，省略显示名时使用用户名。
+        注册不会直接得到 admin；admin 只能由 POST /v1/bootstrap 创建或由业务管理员通过权限更新接口授予。
+        用户名在本实例唯一，停用的账号也占用用户名。两个合规请求同时注册同一新用户名，
+        恰好一个返回 201，另一个返回 409。请求自行携带 role 或 status 返回 422。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+            example:
+              username: trial_buyer
+              password: 'Course#2027'
+              displayName: 测试买家
+      responses:
+        '201':
+          description: 注册成功。返回具备本题默认角色、status=active 的 Account。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActiveAccount'
+              examples:
+                marketBuyer:
+                  $ref: '#/components/examples/MarketBuyer'
+        '400':
+          $ref: '#/components/responses/InvalidJson'
+        '409':
+          description: 尚未初始化，或用户名已被注册（含停用账号）。
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Error'
+                  - properties:
+                      code: {enum: [NOT_INITIALIZED, USERNAME_TAKEN]}
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/InvalidRequest'
+
+    get:
+      operationId: listAccounts
+      summary: 列出业务账号
+      description: 仅业务管理员可调用。列出全部账号，含停用账号，按 ID 的 ASCII 字典序升序。
+      security:
+        - BearerAuth: []
+      x-required-role: admin
+      responses:
+        '200':
+          description: 完整账号列表。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountList'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /v1/auth/login:
+    post:
+      operationId: login
+      summary: 登录并获取令牌
+      description: |
+        正确凭据且账号启用时，每次登录签发不同的独立令牌。
+        请求格式和字段合法时，用户名不存在、密码错误或账号已停用均返回 401 INVALID_CREDENTIALS。
+        登录凭据通过 JSON 正文提交，登录请求无需 Bearer 令牌。
+        评测过程中，未登出且账号权限和状态未改变的令牌须保持有效。
+        保留数据区重启后，评测器使用原凭据重新登录。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              username: trial_buyer
+              password: 'Course#2027'
+      responses:
+        '200':
+          description: 返回独立令牌和账号资料。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResult'
+              example:
+                accessToken: example_token_0001
+                tokenType: Bearer
+                user:
+                  id: buyer_01
+                  username: trial_buyer
+                  displayName: 测试买家
+                  role: buyer
+                  status: active
+        '400':
+          $ref: '#/components/responses/InvalidJson'
+        '401':
+          $ref: '#/components/responses/InvalidCredentials'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/InvalidRequest'
+
+  /v1/auth/logout:
+    post:
+      operationId: logout
+      summary: 登出当前会话
+      description: |
+        返回成功前撤销 Authorization 请求头中使用的令牌。
+        其他会话的有效令牌仍可使用，账号可再次登录。
+        缺少令牌或使用无效令牌返回 401，含使用已登出的同一令牌重发请求。
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: 当前令牌已失效。响应体为空。
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+
+  /v1/me:
+    get:
+      operationId: getCurrentAccount
+      summary: 查询当前身份
+      description: 使用有效令牌读取该账号。登录后、账号状态与权限无变更时与登录回执的 user 一致。
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: 当前账号。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActiveAccount'
+              examples:
+                marketBuyer:
+                  $ref: '#/components/examples/MarketBuyer'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+
+  /v1/accounts/{accountId}/access:
+    put:
+      operationId: updateAccountAccess
+      summary: 更新账号角色与启停状态
+      description: |
+        仅业务管理员可调用。使用账号列表中返回的 id，完整提交该账号的 role 和 status。
+        role 须属于当前项目实际支持的角色集合，包括 admin、本题 defaultRole、保留的可选角色及自定义角色。
+        提交非法取值或当前项目不支持的角色返回 422 INVALID_REQUEST。
+        修改本人或初始业务管理员返回 403，目标账号不存在返回 404。
+        角色和状态在一次提交内生效，任一实际变化都会撤销目标账号的全部已有令牌。
+        相同角色和状态返回 200，现有有效令牌继续可用。重新启用账号也不会恢复已失效令牌。
+      security:
+        - BearerAuth: []
+      x-required-role: admin
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          description: 目标账号的 id。
+          schema:
+            $ref: '#/components/schemas/AccountId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccessUpdate'
+            examples:
+              grantAdmin:
+                value:
+                  role: admin
+                  status: active
+              disableAdmin:
+                value:
+                  role: admin
+                  status: disabled
+      responses:
+        '200':
+          description: 更新后或已与提交值一致的目标账号。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        '400':
+          $ref: '#/components/responses/InvalidJson'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/InvalidRequest'
+
+  /v1/item:
+    description: |
+      所有操作都需要登录。业务管理员（admin）可新增、查询、修改和删除记录。
+      本题注册默认角色可查询单条记录和列表，尝试新增、修改或删除返回 403 FORBIDDEN。
+      对可选角色和自定义角色，各项读写权限由实现自行决定。已登录但无权执行该操作时返回 403 FORBIDDEN。
+      课程评测仅检查 admin 和本题注册默认角色在本接口上的权限。
+      先认证，再检查操作权限，随后校验请求。只接受各操作列出的查询参数，重复或未知参数返回 422。
+      失败时保留原数据。复用数据卷重建后应保留记录 ID、最新金额及删除结果。
+    post:
+      operationId: createItem
+      summary: 新增一条业务记录
+      description: |
+        管理员登录后可直接提交金额。服务端准备默认账本、商品分类、店铺、房型或场次等业务数据。
+        两次成功提交相同金额生成两条独立记录。酒店项目可以为同一房型分配不同的未配置日期。
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemInput'
+            example: {value: 990}
+      responses:
+        '201':
+          description: 已创建。保存响应中的 id，用于后续查询、修改和删除。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreatedItem'
+              example: {id: I7}
+        '400':
+          $ref: '#/components/responses/InvalidJson'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/InvalidRequest'
+    get:
+      operationId: readItems
+      summary: 按 ID 查询一条记录，或省略 ID 查询列表
+      description: |
+        业务管理员和本题注册默认角色均可查询。可选角色和自定义角色的查询权限由实现决定。
+        提供 id 时返回 Item。省略 id 时返回 ItemList，包含通过此接口创建且尚未删除的全部记录，
+        每条恰好一次，顺序不限。空列表也返回 200。
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: query
+          required: false
+          description: 省略时查询列表。空字符串无效。
+          schema:
+            $ref: '#/components/schemas/ItemId'
+      responses:
+        '200':
+          description: 由是否提供 id 决定响应结构。
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/Item'
+                  - $ref: '#/components/schemas/ItemList'
+              examples:
+                detail:
+                  value: {id: I7, value: 990}
+                list:
+                  value: {items: [{id: I7, value: 990}]}
+                empty:
+                  value: {items: []}
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ItemNotFound'
+        '422':
+          $ref: '#/components/responses/InvalidRequest'
+    patch:
+      operationId: updateItem
+      summary: 修改指定记录的金额
+      description: 只更新该记录的金额，保留 ID 和原有业务关联。
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RequiredItemId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemInput'
+            example: {value: 1200}
+      responses:
+        '200':
+          description: 更新后的记录。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+              example: {id: I7, value: 1200}
+        '400':
+          $ref: '#/components/responses/InvalidJson'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ItemNotFound'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/InvalidRequest'
+    delete:
+      operationId: deleteItem
+      summary: 删除指定记录
+      description: 删除后列表移除该记录，再次查询、修改或删除该 ID 返回 404。
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RequiredItemId'
+      responses:
+        '204':
+          description: 已删除，响应体为空。
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ItemNotFound'
+        '422':
+          $ref: '#/components/responses/InvalidRequest'
+
+components:
+  parameters:
+    RequiredItemId:
+      name: id
+      in: query
+      required: true
+      description: 新增记录时返回的 id。
+      schema:
+        $ref: '#/components/schemas/ItemId'
+  securitySchemes:
+    BootstrapBearer:
+      type: http
+      scheme: bearer
+      description: 来自 COURSE_BOOTSTRAP_TOKEN 的 43 字符无填充 Base64URL 值，由 32 字节随机值生成。
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: 在 Authorization 中原样传入登录返回的 accessToken。
+
+  schemas:
+    ItemId:
+      type: string
+      pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$'
+      description: 服务生成的记录标识。在当前数据区内唯一、稳定，删除后不复用。
+    ItemValue:
+      type: integer
+      minimum: 0
+      maximum: 1000000
+      description: |
+        金额（分），人民币最小货币单位，990 表示 9.90 元。ledger 为支出，market 为商品标价，
+        food 为菜品单价，hotel 为每间每晚房价，events 为票价。0 表示免费，例如 events 的免费票。
+        按 JSON Schema 的 integer 语义，接受数值为整数且在 0 至 1000000（含两端）范围内的 JSON 数字。
+        例如 990 和 990.0 均表示 990 分。不得将字符串或布尔值转换为金额。
+        金额为非整数、超出范围或类型错误时返回 422 INVALID_REQUEST，例如 9.9、1000001、"990"、true 和 null。
+    ItemInput:
+      type: object
+      description: |
+        新增和修改时，服务端须接受只含 value 的最小请求。实验测试样例在新增和修改时也只在正文中提交 value 字段。
+        校验 value 时，服务端应先检查字段是否存在，再检查取值。
+        value 没有默认值，缺少 value（例如提交 {}）返回 422 INVALID_REQUEST，
+        零金额须显式提交 {"value": 0}。value 之外的可选字段由实现决定，可接受扩展字段，也可拒绝未声明字段（返回 422）。
+      required: [value]
+      properties:
+        value:
+          $ref: '#/components/schemas/ItemValue'
+    CreatedItem:
+      type: object
+      required: [id]
+      properties:
+        id:
+          $ref: '#/components/schemas/ItemId'
+    Item:
+      type: object
+      required: [id, value]
+      properties:
+        id:
+          $ref: '#/components/schemas/ItemId'
+        value:
+          $ref: '#/components/schemas/ItemValue'
+    ItemList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/Item'
+
+    Project:
+      type: string
+      enum: [ledger, market, food, hotel, events]
+    Ready:
+      type: object
+      additionalProperties: false
+      required: [ready, contract, project, initialized]
+      properties:
+        ready:
+          type: boolean
+          const: true
+        contract:
+          type: string
+          const: common-v1
+        project:
+          $ref: '#/components/schemas/Project'
+        initialized:
+          type: boolean
+          description: 初始管理员持久化标记是否已提交。
+
+    AccountId:
+      type: string
+      pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$'
+      description: 服务生成的唯一且稳定的账号标识。
+    Username:
+      type: string
+      pattern: '^[a-z][a-z0-9_.-]{2,31}$'
+      description: 当前数据区内唯一的登录名。
+    Password:
+      type: string
+      minLength: 8
+      maxLength: 128
+      writeOnly: true
+      description: 按 Unicode 标量计数，按原值校验。
+    DisplayName:
+      type: string
+      minLength: 1
+      maxLength: 80
+      pattern: '[^ ]'
+      not:
+        pattern: '[\u0000-\u001F\u007F]'
+      description: 按 Unicode 标量计数，至少有一个字符不是半角空格，禁止 ASCII 控制字符。
+    Role:
+      type: string
+      minLength: 1
+      description: |
+        每个账号持有一个角色。每个项目必须支持 admin 和 x-project-roles 中该项目的 defaultRole。
+        项目可保留 assignableRoles 中的其他角色，也可使用未列出的自定义角色名。
+        角色名须为非空字符串，服务端须校验当前项目是否支持该角色。
+    AccountStatus:
+      type: string
+      enum: [active, disabled]
+    AccessToken:
+      type: string
+      pattern: '^[A-Za-z0-9._~-]{16,512}$'
+      description: 每次成功登录签发的独立令牌。
+
+    Account:
+      type: object
+      additionalProperties: false
+      required: [id, username, displayName, role, status]
+      properties:
+        id:
+          $ref: '#/components/schemas/AccountId'
+        username:
+          $ref: '#/components/schemas/Username'
+        displayName:
+          $ref: '#/components/schemas/DisplayName'
+        role:
+          $ref: '#/components/schemas/Role'
+        status:
+          $ref: '#/components/schemas/AccountStatus'
+    ActiveAccount:
+      allOf:
+        - $ref: '#/components/schemas/Account'
+        - properties:
+            status:
+              const: active
+    AccountList:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Account'
+
+    RegisterRequest:
+      type: object
+      additionalProperties: false
+      required: [username, password]
+      properties:
+        username:
+          $ref: '#/components/schemas/Username'
+        password:
+          $ref: '#/components/schemas/Password'
+        displayName:
+          $ref: '#/components/schemas/DisplayName'
+          description: 可省略，省略时取用户名。
+    LoginRequest:
+      type: object
+      additionalProperties: false
+      required: [username, password]
+      properties:
+        username:
+          $ref: '#/components/schemas/Username'
+        password:
+          $ref: '#/components/schemas/Password'
+    LoginResult:
+      type: object
+      additionalProperties: false
+      required: [accessToken, tokenType, user]
+      properties:
+        accessToken:
+          $ref: '#/components/schemas/AccessToken'
+        tokenType:
+          type: string
+          const: Bearer
+        user:
+          $ref: '#/components/schemas/ActiveAccount'
+    AccessUpdate:
+      type: object
+      additionalProperties: false
+      required: [role, status]
+      properties:
+        role:
+          $ref: '#/components/schemas/Role'
+        status:
+          $ref: '#/components/schemas/AccountStatus'
+
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+          minLength: 1
+          description: 供人阅读的消息，判题使用 code。
+
+  responses:
+    ItemNotFound:
+      description: 指定的业务记录不存在或已删除。
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Error'
+              - properties:
+                  code: {const: NOT_FOUND}
+    AlreadyInitialized:
+      description: 已初始化，或账号数据区已非空。
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Error'
+              - properties:
+                  code: {const: ALREADY_INITIALIZED}
+    InvalidJson:
+      description: 正文无法作为 JSON 解析或存在重复的对象字段。
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Error'
+              - properties:
+                  code:
+                    const: INVALID_JSON
+    InvalidCredentials:
+      description: |
+        登录请求的格式和字段合法，但用户名不存在、密码错误或账号已停用。统一返回 401 INVALID_CREDENTIALS。
+        客户端应在 JSON 正文中重新提交 username 和 password。
+      headers:
+        WWW-Authenticate:
+          required: true
+          description: |
+            至少包含一个适用于本登录接口的认证挑战。课程示例中的 CourseLogin 表示用 JSON 正文提交账号密码。
+            评测不限定挑战名称。受保护接口的 Bearer 挑战仍按 Unauthenticated 的约定返回。
+          schema:
+            type: string
+            minLength: 1
+          example: 'CourseLogin realm="common-v1"'
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Error'
+              - properties:
+                  code:
+                    const: INVALID_CREDENTIALS
+    Unauthenticated:
+      description: 缺少有效的 Bearer 令牌，包括令牌已经撤销、账号已停用，或 POST /v1/bootstrap 缺少/使用了错误的初始化令牌。
+      headers:
+        WWW-Authenticate:
+          required: true
+          description: Bearer 鉴权提示。
+          schema:
+            type: string
+            const: Bearer
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Error'
+              - properties:
+                  code:
+                    const: UNAUTHENTICATED
+    Forbidden:
+      description: 调用者无操作权限，或所选账号不允许通过该接口修改。
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Error'
+              - properties:
+                  code:
+                    const: FORBIDDEN
+    NotFound:
+      description: 目标账号不存在。
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Error'
+              - properties:
+                  code:
+                    const: NOT_FOUND
+    UnsupportedMediaType:
+      description: 正文须为 UTF-8 application/json。
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Error'
+              - properties:
+                  code:
+                    const: UNSUPPORTED_MEDIA_TYPE
+    InvalidRequest:
+      description: |
+        参数、字段或取值不符合约定，包括缺少 value 或 id、重复或未知查询参数、
+        账号类接口中的未知字段，以及实现选择拒绝的业务记录扩展字段。
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Error'
+              - properties:
+                  code:
+                    const: INVALID_REQUEST
+    NotReady:
+      description: 服务能接收请求，但就绪条件尚未满足。
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Error'
+              - properties:
+                  code:
+                    const: NOT_READY
+
+  examples:
+    MarketBuyer:
+      summary: 二手交易中的初始注册账号
+      value:
+        id: buyer_01
+        username: trial_buyer
+        displayName: 测试买家
+        role: buyer
+        status: active
