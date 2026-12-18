@@ -1,0 +1,12 @@
+.git
+.gitignore
+build
+build-*
+.venv
+__pycache__
+.env
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
