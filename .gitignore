@@ -25,3 +25,10 @@
 /lab4/project/*.db
 /lab4/project/*.db-*
 /lab4/project/imgui.ini
+/lab5/*.pdf
+/lab5/*.zip
+/lab5/*.png
+/lab5/__pycache__/
+/lab5/*.yaml
+/lab5/offline/
+/lab5/image/
